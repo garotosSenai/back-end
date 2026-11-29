@@ -1,13 +1,14 @@
 package com.destiny.destiny.controller;
 
-import com.destiny.destiny.entity.usuario.Usuario;
+import com.destiny.destiny.entity.Usuario;
 import com.destiny.destiny.service.UsuarioService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("api/usuario")
+@RequestMapping("api/usuarios")
 public class UsuarioController {
 
     private final UsuarioService usuarioService;
@@ -22,7 +23,7 @@ public class UsuarioController {
     }
 
     @PostMapping
-    public void cadastrarUsuario(@RequestBody Usuario usuario){
+    public void cadastrarUsuario(@RequestBody  @Valid  Usuario usuario){
         usuarioService.cadastrarUsuario(usuario);
     }
 
@@ -30,4 +31,11 @@ public class UsuarioController {
     public void alterarUsuario(@PathVariable Long id, @RequestBody Usuario usuario){
         usuarioService.alterarUsuario(id, usuario);
     }
+
+
+    @DeleteMapping ("/{id}")
+    public void deletar (@PathVariable Long id){
+        usuarioService.deletarUsuario(id);
+    }
+
 }
