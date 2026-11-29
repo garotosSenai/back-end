@@ -1,4 +1,10 @@
 package com.destiny.destiny.controller;
 
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("api/matches")
 public class MatchController {
+
 }
