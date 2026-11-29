@@ -1,59 +1,24 @@
-package com.destiny.destiny.entity.conexao;
-
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-
-@Entity
+package com.destiny.destiny.entity;
 
 
-@NoArgsConstructor
-@AllArgsConstructor
-@Getter
-@Setter
+import jakarta.persistence.Embeddable;
 
-
+@Embeddable
 public class Localizacao {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long idlocalizacao;
+
     private String cidade;
     private String estado;
     private Double latitude;
     private Double longitude;
 
-<<<<<<< HEAD
-    public Localizacao(){}
+    public Localizacao() {
+    }
 
-=======
->>>>>>> 16141627b331fa0b60506f628fb9c8830027aa5d
     public Localizacao(String cidade, String estado, Double latitude, Double longitude) {
         this.cidade = cidade;
         this.estado = estado;
         this.latitude = latitude;
         this.longitude = longitude;
-    }
-<<<<<<< HEAD
-
-    public Localizacao(Long idlocalizacao, String cidade, String estado, Double latitude, Double longitude) {
-        this.idlocalizacao = idlocalizacao;
-        this.cidade = cidade;
-        this.estado = estado;
-        this.latitude = latitude;
-        this.longitude = longitude;
-    }
-
-    public Long getIdlocalizacao() {
-        return idlocalizacao;
-    }
-
-    public void setIdlocalizacao(Long idlocalizacao) {
-        this.idlocalizacao = idlocalizacao;
     }
 
     public String getCidade() {
@@ -87,6 +52,4 @@ public class Localizacao {
     public void setLongitude(Double longitude) {
         this.longitude = longitude;
     }
-=======
->>>>>>> 16141627b331fa0b60506f628fb9c8830027aa5d
 }

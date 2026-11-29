@@ -1,6 +1,6 @@
 package com.destiny.destiny.entity.enums;
 
-public enum CategoriaGenero {
+public enum Genero {
     HOMEM,
     MULHER,
     NAO_BINARIO,

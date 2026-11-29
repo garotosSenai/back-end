@@ -1,33 +1,19 @@
-package com.destiny.destiny.entity.seguranca;
-
+package com.destiny.destiny.entity;
 import com.destiny.destiny.entity.enums.MotivoDenuncia;
 import com.destiny.destiny.entity.enums.StatusDenuncia;
-import com.destiny.destiny.entity.usuario.Usuario;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 import java.time.LocalDateTime;
 
 @Entity
-@NoArgsConstructor
-@AllArgsConstructor
-@Getter
-@Setter
 
 public class Denuncia {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idDenuncia;
-    @ManyToOne
-    @JoinColumn(name = "denunciante_id_usuario")
-    private Usuario denunciante;
-    @ManyToOne
-    @JoinColumn(name = "denunciado_id_usuario")
-    private Usuario denunciado;
+    private Long idDenunciante;
+    private Long idDenunciado;
     @Enumerated(EnumType.STRING)
     private MotivoDenuncia motivo;
     private String descricao;
@@ -35,30 +21,81 @@ public class Denuncia {
     @Enumerated(EnumType.STRING)
     private StatusDenuncia status;
 
-<<<<<<< HEAD
-    public Denuncia(){}
-
-=======
->>>>>>> 16141627b331fa0b60506f628fb9c8830027aa5d
-    public Denuncia(Usuario denunciante, Usuario denunciado, MotivoDenuncia motivo, String descricao, LocalDateTime criadoEm, StatusDenuncia status) {
-        this.denunciante = denunciante;
-        this.denunciado = denunciado;
-        this.motivo = motivo;
-        this.descricao = descricao;
-        this.criadoEm = criadoEm;
-        this.status = status;
+    public Denuncia() {
     }
-<<<<<<< HEAD
 
-    public Denuncia(Long idDenuncia, Usuario denunciante, Usuario denunciado, MotivoDenuncia motivo, String descricao, LocalDateTime criadoEm, StatusDenuncia status) {
+    public Denuncia(Long idDenuncia, Long idDenunciante, Long idDenunciado, MotivoDenuncia motivo, String descricao) {
         this.idDenuncia = idDenuncia;
-        this.denunciante = denunciante;
-        this.denunciado = denunciado;
+        this.idDenunciante = idDenunciante;
+        this.idDenunciado = idDenunciado;
         this.motivo = motivo;
         this.descricao = descricao;
+        this.criadoEm = LocalDateTime.now();
+        this.status = StatusDenuncia.PENDENTE;
+    }
+
+    public Denuncia(Long idDenunciante, Long idDenunciado, MotivoDenuncia motivo, String descricao) {
+        this.idDenunciante = idDenunciante;
+        this.idDenunciado = idDenunciado;
+        this.motivo = motivo;
+        this.descricao = descricao;
+        this.criadoEm = LocalDateTime.now();
+        this.status = StatusDenuncia.PENDENTE;
+    }
+
+    public Long getIdDenuncia() {
+        return idDenuncia;
+    }
+
+    public void setIdDenuncia(Long idDenuncia) {
+        this.idDenuncia = idDenuncia;
+    }
+
+    public Long getIdDenunciante() {
+        return idDenunciante;
+    }
+
+    public void setIdDenunciante(Long idDenunciante) {
+        this.idDenunciante = idDenunciante;
+    }
+
+    public Long getIdDenunciado() {
+        return idDenunciado;
+    }
+
+    public void setIdDenunciado(Long idDenunciado) {
+        this.idDenunciado = idDenunciado;
+    }
+
+    public MotivoDenuncia getMotivo() {
+        return motivo;
+    }
+
+    public void setMotivo(MotivoDenuncia motivo) {
+        this.motivo = motivo;
+    }
+
+    public String getDescricao() {
+        return descricao;
+    }
+
+    public void setDescricao(String descricao) {
+        this.descricao = descricao;
+    }
+
+    public LocalDateTime getCriadoEm() {
+        return criadoEm;
+    }
+
+    public void setCriadoEm(LocalDateTime criadoEm) {
         this.criadoEm = criadoEm;
+    }
+
+    public StatusDenuncia getStatus() {
+        return status;
+    }
+
+    public void setStatus(StatusDenuncia status) {
         this.status = status;
     }
-=======
->>>>>>> 16141627b331fa0b60506f628fb9c8830027aa5d
 }

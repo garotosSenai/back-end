@@ -1,49 +1,34 @@
-package com.destiny.destiny.entity.seguranca;
-
-import com.destiny.destiny.entity.usuario.Usuario;
-import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+package com.destiny.destiny.entity;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
 import java.time.LocalDateTime;
 
 @Entity
-@NoArgsConstructor
-@AllArgsConstructor
-@Getter
-@Setter
-
 public class Bloqueio {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idBloqueio;
-    @ManyToOne
-    @JoinColumn(name = "bloqueador_id_usuario")
-    private Usuario bloqueador;
-    @ManyToOne
-    @JoinColumn(name = "bloqueado_id_usuario")
-    private Usuario bloqueado;
+    private Long idBloqueador;
+    private Long idBloqueado;
     private LocalDateTime criadoEm;
 
-<<<<<<< HEAD
-    public Bloqueio(){}
+    public Bloqueio (){}
 
-=======
->>>>>>> 16141627b331fa0b60506f628fb9c8830027aa5d
-    public Bloqueio(Usuario bloqueador, Usuario bloqueado, LocalDateTime criadoEm) {
-        this.bloqueador = bloqueador;
-        this.bloqueado = bloqueado;
-        this.criadoEm = criadoEm;
-    }
-<<<<<<< HEAD
-
-    public Bloqueio(Long idBloqueio, Usuario bloqueador, Usuario bloqueado, LocalDateTime criadoEm) {
+    public Bloqueio(Long idBloqueio, Long idBloqueador, Long idBloqueado) {
         this.idBloqueio = idBloqueio;
-        this.bloqueador = bloqueador;
-        this.bloqueado = bloqueado;
-        this.criadoEm = criadoEm;
+        this.idBloqueador = idBloqueador;
+        this.idBloqueado = idBloqueado;
+        this.criadoEm = LocalDateTime.now();
+    }
+
+    public Bloqueio(Long idBloqueador, Long idBloqueado) {
+        this.idBloqueador = idBloqueador;
+        this.idBloqueado = idBloqueado;
+        this.criadoEm = LocalDateTime.now();
     }
 
     public Long getIdBloqueio() {
@@ -54,20 +39,20 @@ public class Bloqueio {
         this.idBloqueio = idBloqueio;
     }
 
-    public Usuario getBloqueador() {
-        return bloqueador;
+    public Long getIdBloqueador() {
+        return idBloqueador;
     }
 
-    public void setBloqueador(Usuario bloqueador) {
-        this.bloqueador = bloqueador;
+    public void setIdBloqueador(Long idBloqueador) {
+        this.idBloqueador = idBloqueador;
     }
 
-    public Usuario getBloqueado() {
-        return bloqueado;
+    public Long getIdBloqueado() {
+        return idBloqueado;
     }
 
-    public void setBloqueado(Usuario bloqueado) {
-        this.bloqueado = bloqueado;
+    public void setIdBloqueado(Long idBloqueado) {
+        this.idBloqueado = idBloqueado;
     }
 
     public LocalDateTime getCriadoEm() {
@@ -77,8 +62,4 @@ public class Bloqueio {
     public void setCriadoEm(LocalDateTime criadoEm) {
         this.criadoEm = criadoEm;
     }
-=======
->>>>>>> 16141627b331fa0b60506f628fb9c8830027aa5d
 }
-
-

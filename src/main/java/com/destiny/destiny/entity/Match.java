@@ -1,52 +1,38 @@
-package com.destiny.destiny.entity.conexao;
+package com.destiny.destiny.entity;
 
-import com.destiny.destiny.entity.usuario.Usuario;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDateTime;
 
 @Entity
-
-
-=======
-@NoArgsConstructor
-@AllArgsConstructor
-@Getter
-@Setter
-
-
+@Table(name = "matches")
 public class Match {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idMatch;
-    @ManyToOne
-    @JoinColumn(name = "usuario_1_id_usuario")
-    private Usuario usuario1;
-    @ManyToOne
-    @JoinColumn(name = "usuario_2_id_usuario")
-    private Usuario usuario2;
+    @NotNull(message = "O ID do usuário 1 é obrigatório")
+    private Long idUsuario1;
+    @NotNull(message = "O ID do usuário 2 é obrigatório")
+    private Long idUsuario2;
     private LocalDateTime criadoEm;
     private boolean ativo;
 
-    public Match(Usuario usuario1, Usuario usuario2, boolean ativo, LocalDateTime criadoEm) {
-        this.usuario1 = usuario1;
-        this.usuario2 = usuario2;
-        this.ativo = ativo;
-        this.criadoEm = criadoEm;
-    }
-<<<<<<< HEAD
+    public Match (){}
 
-    public Match(Long idMatch, Usuario usuario1, Usuario usuario2, LocalDateTime criadoEm, boolean ativo) {
+    public Match(Long idMatch, Long idUsuario1, Long idUsuario2) {
         this.idMatch = idMatch;
-        this.usuario1 = usuario1;
-        this.usuario2 = usuario2;
-        this.criadoEm = criadoEm;
-        this.ativo = ativo;
+        this.idUsuario1 = idUsuario1;
+        this.idUsuario2 = idUsuario2;
+        this.criadoEm = LocalDateTime.now();
+        this.ativo = true;
+    }
+
+    public Match(Long idUsuario1, Long idUsuario2) {
+        this.idUsuario1 = idUsuario1;
+        this.idUsuario2 = idUsuario2;
+        this.criadoEm = LocalDateTime.now();
+        this.ativo = true;
     }
 
     public Long getIdMatch() {
@@ -57,20 +43,20 @@ public class Match {
         this.idMatch = idMatch;
     }
 
-    public Usuario getUsuario1() {
-        return usuario1;
+    public Long getIdUsuario1() {
+        return idUsuario1;
     }
 
-    public void setUsuario1(Usuario usuario1) {
-        this.usuario1 = usuario1;
+    public void setIdUsuario1(Long idUsuario1) {
+        this.idUsuario1 = idUsuario1;
     }
 
-    public Usuario getUsuario2() {
-        return usuario2;
+    public Long getIdUsuario2() {
+        return idUsuario2;
     }
 
-    public void setUsuario2(Usuario usuario2) {
-        this.usuario2 = usuario2;
+    public void setIdUsuario2(Long idUsuario2) {
+        this.idUsuario2 = idUsuario2;
     }
 
     public LocalDateTime getCriadoEm() {
@@ -88,6 +74,4 @@ public class Match {
     public void setAtivo(boolean ativo) {
         this.ativo = ativo;
     }
-=======
->>>>>>> 16141627b331fa0b60506f628fb9c8830027aa5d
 }

@@ -1,66 +1,49 @@
-package com.destiny.destiny.entity.usuario;
+package com.destiny.destiny.entity;
 
-import com.destiny.destiny.entity.conexao.Hobby;
 import com.destiny.destiny.entity.Localizacao;
-import com.destiny.destiny.entity.enums.*;
+import com.destiny.destiny.entity.enums.Genero;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 @Entity
-
 public class Perfil {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long idPerfil;
-    @ManyToOne
-    @JoinColumn(name = "usuario_id_usuario")
-    private Usuario usuario;
-    private String nome;
-    @Enumerated(EnumType.STRING)
-    private Genero categoriaGenero;
-    @Enumerated(EnumType.STRING)
-    private IdentidadeGenero identidadeGenero;
-    private boolean mostrarIdentidadeGenero = false;
-    private String bio;
-    @ManyToOne
-    @JoinColumn(name = "localizacao_idlocalizacao")
-    private Localizacao localizacao;
-    @OneToMany(mappedBy = "perfil", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Foto> fotos = new ArrayList<>();
-    private Integer alturaCm;
-    @Enumerated(EnumType.STRING)
-    private Signo signo;
-    @Enumerated(EnumType.STRING)
-    private Escolaridade escolaridade;
-    @Enumerated(EnumType.STRING)
-    private EstadoProfissional estadoProfissional;
-    @ElementCollection
-    @Enumerated(EnumType.STRING)
-    @CollectionTable(name = "perfil_orientacoes", joinColumns = @JoinColumn(name = "perfil_id"))
-    private Set<OrientacaoSexual> orientacoes = new HashSet<>();
-    private boolean mostrarOrientacao = false;
-    @ManyToMany
-    @JoinTable(
-            name = "perfil_hobby",
-            joinColumns = @JoinColumn(name = "perfil_id"),
-            inverseJoinColumns = @JoinColumn(name = "hobby_id")
-    )
-    private Set<Hobby> hobbies = new HashSet<>();
-    @ElementCollection
-    @Enumerated(EnumType.STRING)
-    @CollectionTable(name = "perfil_tipos_relacionamento", joinColumns = @JoinColumn(name = "perfil_id"))
-    private Set<TipoRelacionamento> tiposRelacionamentos = new HashSet<>();
 
-    public Perfil(Usuario usuario, String nome, Genero categoriaGenero, IdentidadeGenero identidadeGenero, boolean mostrarIdentidadeGenero, String bio, Localizacao localizacao, List<Foto> fotos, Integer alturaCm, Signo signo, Escolaridade escolaridade, EstadoProfissional estadoProfissional, Set<OrientacaoSexual> orientacoes, boolean mostrarOrientacao) {
-        this.usuario = usuario;
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long idPerfil;
+    @NotBlank(message = "O nome é obrigatório")
+    private Long idUsuario;
+    @NotBlank(message = "O nome é obrigatório")
+    private String nome;
+    @Enumerated(value = EnumType.STRING)
+    @NotNull
+    private Genero genero;
+    private String identidadeGenero;
+    private boolean mostrarIdentidadeGenero;
+    private String bio;
+    @Embedded
+    private Localizacao localizacao;
+    private String  fotos;
+    private Integer alturaCm;
+    private String signo;
+    private String escolaridade;
+    private String estadoProfissional;
+    private String orientacaoSexual;
+    private boolean mostrarOrientacao;
+    private Long idHobbies;
+    private String tipoRelacionamento;
+
+    public Perfil (){}
+
+    public Perfil(Long idPerfil, Long idUsuario, String nome, Genero genero, String identidadeGenero, String bio, Localizacao localizacao, String fotos, Integer alturaCm, String signo, String escolaridade, String estadoProfissional, String orientacaoSexual, Long idHobbies, String tipoRelacionamento) {
+        this.idPerfil = idPerfil;
+        this.idUsuario = idUsuario;
         this.nome = nome;
-        this.categoriaGenero = categoriaGenero;
+        this.genero = genero;
         this.identidadeGenero = identidadeGenero;
-        this.mostrarIdentidadeGenero = mostrarIdentidadeGenero;
+        this.mostrarIdentidadeGenero = false;
         this.bio = bio;
         this.localizacao = localizacao;
         this.fotos = fotos;
@@ -68,17 +51,18 @@ public class Perfil {
         this.signo = signo;
         this.escolaridade = escolaridade;
         this.estadoProfissional = estadoProfissional;
-        this.orientacoes = orientacoes;
-        this.mostrarOrientacao = mostrarOrientacao;
+        this.orientacaoSexual = orientacaoSexual;
+        this.mostrarOrientacao = false;
+        this.idHobbies = idHobbies;
+        this.tipoRelacionamento = tipoRelacionamento;
     }
 
-    public Perfil(Long idPerfil, Usuario usuario, String nome, Genero categoriaGenero, IdentidadeGenero identidadeGenero, boolean mostrarIdentidadeGenero, String bio, Localizacao localizacao, List<Foto> fotos, Integer alturaCm, Signo signo, Escolaridade escolaridade, EstadoProfissional estadoProfissional, Set<OrientacaoSexual> orientacoes, boolean mostrarOrientacao) {
-        this.idPerfil = idPerfil;
-        this.usuario = usuario;
+    public Perfil(Long idUsuario, String nome, Genero genero, String identidadeGenero,String bio, Localizacao localizacao, String  fotos, Integer alturaCm, String signo, String escolaridade, String estadoProfissional, String orientacaoSexual, Long idHobbies, String tipoRelacionamento) {
+        this.idUsuario = idUsuario;
         this.nome = nome;
-        this.categoriaGenero = categoriaGenero;
+        this.genero = genero;
         this.identidadeGenero = identidadeGenero;
-        this.mostrarIdentidadeGenero = mostrarIdentidadeGenero;
+        this.mostrarIdentidadeGenero = false;
         this.bio = bio;
         this.localizacao = localizacao;
         this.fotos = fotos;
@@ -86,8 +70,29 @@ public class Perfil {
         this.signo = signo;
         this.escolaridade = escolaridade;
         this.estadoProfissional = estadoProfissional;
-        this.orientacoes = orientacoes;
-        this.mostrarOrientacao = mostrarOrientacao;
+        this.orientacaoSexual = orientacaoSexual;
+        this.mostrarOrientacao = false;
+        this.idHobbies = idHobbies;
+        this.tipoRelacionamento = tipoRelacionamento;
+    }
+
+    public Perfil(Perfil p) {
+        this.idUsuario = p.idUsuario;
+        this.nome = p.getNome();
+        this.genero = p.getGenero();
+        this.identidadeGenero = p.getIdentidadeGenero();
+        this.mostrarIdentidadeGenero = false;
+        this.bio = p.getBio();
+        this.localizacao = p.getLocalizacao();
+        this.fotos = p.getFotos();
+        this.alturaCm = p.getAlturaCm();
+        this.signo = p.getSigno();
+        this.escolaridade = p.getEscolaridade();
+        this.estadoProfissional = p.getEstadoProfissional();
+        this.orientacaoSexual = p.getOrientacaoSexual();
+        this.mostrarOrientacao = false;
+        this.idHobbies = p.idHobbies;
+        this.tipoRelacionamento = p.tipoRelacionamento;
     }
 
     public Long getIdPerfil() {
@@ -98,12 +103,12 @@ public class Perfil {
         this.idPerfil = idPerfil;
     }
 
-    public Usuario getUsuario() {
-        return usuario;
+    public Long getIdUsuario() {
+        return idUsuario;
     }
 
-    public void setUsuario(Usuario usuario) {
-        this.usuario = usuario;
+    public void setIdUsuario(Long idUsuario) {
+        this.idUsuario = idUsuario;
     }
 
     public String getNome() {
@@ -114,19 +119,19 @@ public class Perfil {
         this.nome = nome;
     }
 
-    public Genero getCategoriaGenero() {
-        return categoriaGenero;
+    public Genero getGenero() {
+        return genero;
     }
 
-    public void setCategoriaGenero(Genero categoriaGenero) {
-        this.categoriaGenero = categoriaGenero;
+    public void setGenero(Genero genero) {
+        this.genero = genero;
     }
 
-    public IdentidadeGenero getIdentidadeGenero() {
+    public String getIdentidadeGenero() {
         return identidadeGenero;
     }
 
-    public void setIdentidadeGenero(IdentidadeGenero identidadeGenero) {
+    public void setIdentidadeGenero(String identidadeGenero) {
         this.identidadeGenero = identidadeGenero;
     }
 
@@ -154,11 +159,11 @@ public class Perfil {
         this.localizacao = localizacao;
     }
 
-    public List<Foto> getFotos() {
+    public String getFotos() {
         return fotos;
     }
 
-    public void setFotos(List<Foto> fotos) {
+    public void setFotos(String  fotos) {
         this.fotos = fotos;
     }
 
@@ -170,19 +175,63 @@ public class Perfil {
         this.alturaCm = alturaCm;
     }
 
-    public Signo getSigno() {
+    public String getSigno() {
         return signo;
     }
 
-    public void setSigno(Signo signo) {
+    public void setSigno(String signo) {
         this.signo = signo;
     }
 
-    public Escolaridade getEscolaridade() {
+    public String getEscolaridade() {
         return escolaridade;
     }
 
-    public void setEscolaridade(Escolaridade escolaridade) {
+    public void setEscolaridade(String escolaridade) {
         this.escolaridade = escolaridade;
+    }
+
+    public String getEstadoProfissional() {
+        return estadoProfissional;
+    }
+
+    public void setEstadoProfissional(String estadoProfissional) {
+        this.estadoProfissional = estadoProfissional;
+    }
+
+    public String getOrientacaoSexual() {
+        return orientacaoSexual;
+    }
+
+    public void setOrientacaoSexual(String orientacaoSexual) {
+        this.orientacaoSexual = orientacaoSexual;
+    }
+
+    public boolean isMostrarOrientacao() {
+        return mostrarOrientacao;
+    }
+
+    public void setMostrarOrientacao(boolean mostrarOrientacao) {
+        this.mostrarOrientacao = mostrarOrientacao;
+    }
+
+    public Long getIdHobbies() {
+        return idHobbies;
+    }
+
+    public void setHobbies(Long idHobbies) {
+        this.idHobbies = idHobbies;
+    }
+
+    public String getTipoRelacionamento() {
+        return tipoRelacionamento;
+    }
+
+    public void setTipoRelacionamento(String tipoRelacionamento) {
+        this.tipoRelacionamento = tipoRelacionamento;
+    }
+
+    public void setIdHobbies(Long idHobbies) {
+        this.idHobbies = idHobbies;
     }
 }

@@ -1,61 +1,49 @@
-package com.destiny.destiny.entity.chat;
+package com.destiny.destiny.entity;
 
-import com.destiny.destiny.entity.conexao.Match;
-import com.destiny.destiny.entity.usuario.Usuario;
-import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDateTime;
 
 @Entity
-<<<<<<< HEAD
-
-=======
-@NoArgsConstructor
-@AllArgsConstructor
-@Getter
-@Setter
->>>>>>> 16141627b331fa0b60506f628fb9c8830027aa5d
 public class Mensagem {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idMensagem;
-    @ManyToOne
-    @JoinColumn(name = "match_id_match")
-    private Match match;
-    @ManyToOne
-    @JoinColumn(name = "remetente_id_usuario")
-    private Usuario remetente;
+    @NotNull(message = "O ID do match é obrigatório")
+    private Long idMatch;
+    @NotNull(message = "O ID do remetente é obrigatório")
+    private Long idRemetente;
+    @NotBlank(message = "O conteúdo da mensagem não pode estar vazio")
     private String conteudo;
     private LocalDateTime enviadaEm;
     private LocalDateTime visualizadaEm;
 
-<<<<<<< HEAD
-    public Mensagem(){}
+    public Mensagem (){}
 
-=======
->>>>>>> 16141627b331fa0b60506f628fb9c8830027aa5d
-    public Mensagem(Match match, Usuario remetente, String conteudo, LocalDateTime enviadaEm, LocalDateTime visualizadaEm) {
-        this.match = match;
-        this.remetente = remetente;
-        this.conteudo = conteudo;
-        this.enviadaEm = enviadaEm;
-        this.visualizadaEm = visualizadaEm;
-    }
-<<<<<<< HEAD
-
-    public Mensagem(Long idMensagem, Match match, Usuario remetente, String conteudo, LocalDateTime enviadaEm, LocalDateTime visualizadaEm) {
+    public Mensagem(Long idMensagem, Long idMatch, Long idRemetente, String conteudo) {
         this.idMensagem = idMensagem;
-        this.match = match;
-        this.remetente = remetente;
+        this.idMatch = idMatch;
+        this.idRemetente = idRemetente;
         this.conteudo = conteudo;
-        this.enviadaEm = enviadaEm;
-        this.visualizadaEm = visualizadaEm;
+        this.enviadaEm = LocalDateTime.now();
+        this.visualizadaEm = LocalDateTime.now();
     }
 
+    public Mensagem(Long idMatch, Long idRemetente, String conteudo) {
+        this.idMatch = idMatch;
+        this.idRemetente = idRemetente;
+        this.conteudo = conteudo;
+        this.enviadaEm = LocalDateTime.now();
+        this.visualizadaEm = LocalDateTime.now();
+    }
+
+    public Mensagem(Mensagem mensagem) {
+    }
 
     public Long getIdMensagem() {
         return idMensagem;
@@ -65,20 +53,20 @@ public class Mensagem {
         this.idMensagem = idMensagem;
     }
 
-    public Match getMatch() {
-        return match;
+    public Long getIdMatch() {
+        return idMatch;
     }
 
-    public void setMatch(Match match) {
-        this.match = match;
+    public void setIdMatch(Long idMatch) {
+        this.idMatch = idMatch;
     }
 
-    public Usuario getRemetente() {
-        return remetente;
+    public Long getIdRemetente() {
+        return idRemetente;
     }
 
-    public void setRemetente(Usuario remetente) {
-        this.remetente = remetente;
+    public void setIdRemetente(Long idRemetente) {
+        this.idRemetente = idRemetente;
     }
 
     public String getConteudo() {
@@ -104,6 +92,4 @@ public class Mensagem {
     public void setVisualizadaEm(LocalDateTime visualizadaEm) {
         this.visualizadaEm = visualizadaEm;
     }
-=======
->>>>>>> 16141627b331fa0b60506f628fb9c8830027aa5d
 }
