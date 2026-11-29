@@ -1,15 +1,14 @@
 package com.destiny.destiny.controller;
 
-import com.destiny.destiny.entity.usuario.PreferenciaBusca;
-import com.destiny.destiny.entity.usuario.Usuario;
+import com.destiny.destiny.entity.PreferenciaBusca;
 import com.destiny.destiny.service.PreferenciaBuscaService;
-import com.destiny.destiny.service.UsuarioService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("api/preferencia")
+@RequestMapping("api/preferencias")
 public class PreferenciaBuscaController {
     private final PreferenciaBuscaService preferenciaBuscaService;
 
@@ -24,7 +23,7 @@ public class PreferenciaBuscaController {
     }
 
     @PostMapping
-    public void cadastrarPreferencia(@RequestBody PreferenciaBusca p){
+    public void cadastrarPreferencia(@RequestBody @Valid PreferenciaBusca p){
         preferenciaBuscaService.cadastrarPreferencia(p);
     }
 
