@@ -1,14 +1,18 @@
 package com.destiny.destiny.service;
 
-import com.destiny.destiny.entity.usuario.PreferenciaBusca;
+import com.destiny.destiny.entity.PreferenciaBusca;
 import com.destiny.destiny.repository.PreferenciaBuscaRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class PreferenciaBuscaService {
+
     private final PreferenciaBuscaRepository preferenciaBuscaRepository;
 
     public PreferenciaBuscaService(PreferenciaBuscaRepository preferenciaBuscaRepository) {
@@ -16,32 +20,32 @@ public class PreferenciaBuscaService {
     }
 
     public List<PreferenciaBusca> buscarPreferencia() {
+        List<PreferenciaBusca> preferenciaList = new ArrayList<>();
         return preferenciaBuscaRepository.findAll();
     }
 
-    public void cadastrarPreferencia(PreferenciaBusca p) {
-        preferenciaBuscaRepository.save(p);
+    public PreferenciaBusca cadastrarPreferencia(PreferenciaBusca p) {
+        return preferenciaBuscaRepository.save(p);
     }
 
     @Transactional
-    public void alterarPreferencia(Long id, PreferenciaBusca p) {
+    public void alterarPreferencia(@PathVariable Long id, @RequestBody PreferenciaBusca p) {
         PreferenciaBusca preferenciaBusca = preferenciaBuscaRepository.getReferenceById(id);
-        preferenciaBusca.setAlturaMaximaCm(p.getAlturaMaximaCm());
-        preferenciaBusca.setAlturaMinimaCm(p.getAlturaMinimaCm());
-        preferenciaBusca.setDistanciaMaximaKm(p.getDistanciaMaximaKm());
-        preferenciaBusca.setEscolaridades(p.getEscolaridades());
-        preferenciaBusca.setGenerosInteresse(p.getGenerosInteresse());
+        preferenciaBusca.setIdUsuario(p.getIdUsuario());
+        preferenciaBusca.setGeneros(p.getGeneros());
         preferenciaBusca.setIdadeMinima(p.getIdadeMinima());
         preferenciaBusca.setIdadeMaxima(p.getIdadeMaxima());
-        preferenciaBusca.setSignos(p.getSignos());
-        preferenciaBusca.setEstadosProfissionais(p.getEstadosProfissionais());
-        preferenciaBusca.setTiposRelacionamentos(p.getTiposRelacionamentos());
+        preferenciaBusca.setDistanciaMaximaKm(p.getDistanciaMaximaKm());
+        preferenciaBusca.setAlturaMinimaCm(p.getAlturaMinimaCm());
+        preferenciaBusca.setAlturaMaximaCm(p.getAlturaMaximaCm());
+        preferenciaBusca.setSigno(p.getSigno());
+        preferenciaBusca.setEscolaridade(p.getEscolaridade());
+        preferenciaBusca.setEstadoProfissional(p.getEstadoProfissional());
+        preferenciaBusca.setTipoRelacionamento(p.getTipoRelacionamento());
+        preferenciaBuscaRepository.save(preferenciaBusca);
     }
 
-    public void deletarPrefencia(Long id){
+    public void deletarPrefencia(@PathVariable Long id) {
         preferenciaBuscaRepository.deleteById(id);
-
     }
-
 }
-
