@@ -12,13 +12,11 @@ import lombok.Setter;
 import java.time.LocalDateTime;
 
 @Entity
-<<<<<<< HEAD
-=======
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter
 @Setter
->>>>>>> 16141627b331fa0b60506f628fb9c8830027aa5d
+
 public class Denuncia {
 
     @Id

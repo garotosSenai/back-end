@@ -2,10 +2,6 @@ package com.destiny.destiny.entity.usuario;
 
 import com.destiny.destiny.entity.enums.*;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -20,7 +16,7 @@ public class PreferenciaBusca {
     @JoinColumn(name = "usuario_id_usuario")
     private Usuario usuario;
     @Enumerated(EnumType.STRING)
-    private Set<CategoriaGenero> generosInteresse = new HashSet<>();
+    private Set<Genero> generosInteresse = new HashSet<>();
     private Integer idadeMinima = 18;
     private Integer idadeMaxima = 99;
     private Double distanciaMaximaKm = 50.0;
@@ -37,7 +33,7 @@ public class PreferenciaBusca {
 
     public PreferenciaBusca(){}
 
-    public PreferenciaBusca(Usuario usuario, Set<CategoriaGenero> generosInteresse, Integer idadeMinima, Integer idadeMaxima, Double distanciaMaximaKm, Integer alturaMinimaCm, Integer alturaMaximaCm, Set<Signo> signos, Set<Escolaridade> escolaridades, Set<EstadoProfissional> estadosProfissionais, Set<TipoRelacionamento> tiposRelacionamentos) {
+    public PreferenciaBusca(Usuario usuario, Set<Genero> generosInteresse, Integer idadeMinima, Integer idadeMaxima, Double distanciaMaximaKm, Integer alturaMinimaCm, Integer alturaMaximaCm, Set<Signo> signos, Set<Escolaridade> escolaridades, Set<EstadoProfissional> estadosProfissionais, Set<TipoRelacionamento> tiposRelacionamentos) {
         this.usuario = usuario;
         this.generosInteresse = generosInteresse;
         this.idadeMinima = idadeMinima;
@@ -51,7 +47,7 @@ public class PreferenciaBusca {
         this.tiposRelacionamentos = tiposRelacionamentos;
     }
 
-    public PreferenciaBusca(Long idPreferencia, Usuario usuario, Integer idadeMinima, Set<CategoriaGenero> generosInteresse, Double distanciaMaximaKm, Integer idadeMaxima, Integer alturaMinimaCm, Integer alturaMaximaCm, Set<Signo> signos, Set<Escolaridade> escolaridades, Set<EstadoProfissional> estadosProfissionais, Set<TipoRelacionamento> tiposRelacionamentos) {
+    public PreferenciaBusca(Long idPreferencia, Usuario usuario, Integer idadeMinima, Set<Genero> generosInteresse, Double distanciaMaximaKm, Integer idadeMaxima, Integer alturaMinimaCm, Integer alturaMaximaCm, Set<Signo> signos, Set<Escolaridade> escolaridades, Set<EstadoProfissional> estadosProfissionais, Set<TipoRelacionamento> tiposRelacionamentos) {
         this.idPreferencia = idPreferencia;
         this.usuario = usuario;
         this.idadeMinima = idadeMinima;
@@ -82,11 +78,11 @@ public class PreferenciaBusca {
         this.idPreferencia = idPreferencia;
     }
 
-    public Set<CategoriaGenero> getGenerosInteresse() {
+    public Set<Genero> getGenerosInteresse() {
         return generosInteresse;
     }
 
-    public void setGenerosInteresse(Set<CategoriaGenero> generosInteresse) {
+    public void setGenerosInteresse(Set<Genero> generosInteresse) {
         this.generosInteresse = generosInteresse;
     }
 

@@ -10,13 +10,13 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-<<<<<<< HEAD
-=======
+
+
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter
 @Setter
->>>>>>> 16141627b331fa0b60506f628fb9c8830027aa5d
+
 
 public class Localizacao {
     @Id

@@ -1,13 +1,9 @@
 package com.destiny.destiny.entity.usuario;
 
 import com.destiny.destiny.entity.conexao.Hobby;
-import com.destiny.destiny.entity.conexao.Localizacao;
+import com.destiny.destiny.entity.Localizacao;
 import com.destiny.destiny.entity.enums.*;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -25,7 +21,7 @@ public class Perfil {
     private Usuario usuario;
     private String nome;
     @Enumerated(EnumType.STRING)
-    private CategoriaGenero categoriaGenero;
+    private Genero categoriaGenero;
     @Enumerated(EnumType.STRING)
     private IdentidadeGenero identidadeGenero;
     private boolean mostrarIdentidadeGenero = false;
@@ -59,7 +55,7 @@ public class Perfil {
     @CollectionTable(name = "perfil_tipos_relacionamento", joinColumns = @JoinColumn(name = "perfil_id"))
     private Set<TipoRelacionamento> tiposRelacionamentos = new HashSet<>();
 
-    public Perfil(Usuario usuario, String nome, CategoriaGenero categoriaGenero, IdentidadeGenero identidadeGenero, boolean mostrarIdentidadeGenero, String bio, Localizacao localizacao, List<Foto> fotos, Integer alturaCm, Signo signo, Escolaridade escolaridade, EstadoProfissional estadoProfissional, Set<OrientacaoSexual> orientacoes, boolean mostrarOrientacao) {
+    public Perfil(Usuario usuario, String nome, Genero categoriaGenero, IdentidadeGenero identidadeGenero, boolean mostrarIdentidadeGenero, String bio, Localizacao localizacao, List<Foto> fotos, Integer alturaCm, Signo signo, Escolaridade escolaridade, EstadoProfissional estadoProfissional, Set<OrientacaoSexual> orientacoes, boolean mostrarOrientacao) {
         this.usuario = usuario;
         this.nome = nome;
         this.categoriaGenero = categoriaGenero;
@@ -76,7 +72,7 @@ public class Perfil {
         this.mostrarOrientacao = mostrarOrientacao;
     }
 
-    public Perfil(Long idPerfil, Usuario usuario, String nome, CategoriaGenero categoriaGenero, IdentidadeGenero identidadeGenero, boolean mostrarIdentidadeGenero, String bio, Localizacao localizacao, List<Foto> fotos, Integer alturaCm, Signo signo, Escolaridade escolaridade, EstadoProfissional estadoProfissional, Set<OrientacaoSexual> orientacoes, boolean mostrarOrientacao) {
+    public Perfil(Long idPerfil, Usuario usuario, String nome, Genero categoriaGenero, IdentidadeGenero identidadeGenero, boolean mostrarIdentidadeGenero, String bio, Localizacao localizacao, List<Foto> fotos, Integer alturaCm, Signo signo, Escolaridade escolaridade, EstadoProfissional estadoProfissional, Set<OrientacaoSexual> orientacoes, boolean mostrarOrientacao) {
         this.idPerfil = idPerfil;
         this.usuario = usuario;
         this.nome = nome;
@@ -118,11 +114,11 @@ public class Perfil {
         this.nome = nome;
     }
 
-    public CategoriaGenero getCategoriaGenero() {
+    public Genero getCategoriaGenero() {
         return categoriaGenero;
     }
 
-    public void setCategoriaGenero(CategoriaGenero categoriaGenero) {
+    public void setCategoriaGenero(Genero categoriaGenero) {
         this.categoriaGenero = categoriaGenero;
     }
 
