@@ -1,44 +1,47 @@
 package com.destiny.service;
 
 import com.destiny.entity.Perfil;
-import com.destiny.entity.Usuario;
 import com.destiny.repository.PerfilRepository;
-import jakarta.transaction.Transactional;
+import com.destiny.repository.UsuarioRepository;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class PerfilService {
 
     private final PerfilRepository perfilRepository;
+    private final UsuarioRepository usuarioRepository;
 
-    public PerfilService(PerfilRepository perfilRepository) {
+    public PerfilService(PerfilRepository perfilRepository, UsuarioRepository usuarioRepository) {
         this.perfilRepository = perfilRepository;
+        this.usuarioRepository = usuarioRepository;
     }
 
 
     public List<Perfil> buscarPerfil (){
-        List<Usuario> perfilList = new ArrayList<>();
         return perfilRepository.findAll();
     }
 
-    public Perfil cadastrarPerfil (Perfil perfil){
-      Perfil p = new Perfil(perfil);
-      return perfilRepository.save(perfil);
+    public Perfil cadastrarPerfil(Long idUsuario, Perfil perfil) {
+        if (!usuarioRepository.existsById(idUsuario)) {
+            throw new RuntimeException("Usuário não existe");
+        }
+        perfil.setIdPerfil(null);
+        perfil.setIdUsuario(idUsuario);
+        return perfilRepository.save(perfil);
     }
 
-    public void deletarPerfil (@PathVariable Long idPerfil){
+    public void deletarPerfil (Long idPerfil){
         perfilRepository.deleteById(idPerfil);
     }
 
     @Transactional
-    public void alterarPerfil (@PathVariable Long idPerfil, @RequestBody Perfil perfil){
-        Perfil p = perfilRepository.getReferenceById(idPerfil);
-        p.setIdUsuario(perfil.getIdUsuario());
+    public Perfil alterarPerfil(Long idPerfil, Perfil perfil) {
+        Perfil p = perfilRepository.findById(idPerfil)
+                .orElseThrow(() -> new RuntimeException("Perfil não encontrado"));
+
         p.setNome(perfil.getNome());
         p.setGenero(perfil.getGenero());
         p.setIdentidadeGenero(perfil.getIdentidadeGenero());
@@ -52,6 +55,8 @@ public class PerfilService {
         p.setEstadoProfissional(perfil.getEstadoProfissional());
         p.setOrientacaoSexual(perfil.getOrientacaoSexual());
         p.setMostrarOrientacao(perfil.isMostrarOrientacao());
-        perfilRepository.save(p);
+        p.setTipoRelacionamento(perfil.getTipoRelacionamento());
+
+        return perfilRepository.save(p);
     }
 }

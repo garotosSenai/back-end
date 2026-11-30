@@ -1,7 +1,6 @@
 package com.destiny.controller;
 
 import com.destiny.entity.Perfil;
-import com.destiny.repository.PerfilRepository;
 import com.destiny.service.PerfilService;
 import org.springframework.web.bind.annotation.*;
 
@@ -23,17 +22,17 @@ public class PerfilController {
     }
 
     @PostMapping
-    public void cadastrar (@RequestBody Perfil perfil){
-        perfilService.cadastrarPerfil(perfil);
+    public Perfil cadastrar (@RequestBody Perfil perfil){
+        return perfilService.cadastrarPerfil(perfil.getIdUsuario(),perfil);
     }
 
-    @DeleteMapping ("/{id}")
-    public void deletar (@PathVariable Long id){
-        perfilService.deletarPerfil(id);
+    @DeleteMapping ("/{idPerfil}")
+    public void deletar (@PathVariable("idPerfil") Long idPerfil){
+        perfilService.deletarPerfil(idPerfil);
     }
 
-    @PutMapping ("/{id}")
-    public void alterar (@PathVariable Long id, @RequestBody Perfil perfil){
-        perfilService.alterarPerfil(id, perfil);
+    @PutMapping ("/{idPerfil}")
+    public Perfil alterar (@PathVariable("idPerfil") Long idPerfil, @RequestBody Perfil perfil){
+        return perfilService.alterarPerfil(idPerfil, perfil);
     }
 }
