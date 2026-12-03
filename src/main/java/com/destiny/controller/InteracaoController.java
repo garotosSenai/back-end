@@ -1,0 +1,33 @@
+package com.destiny.controller;
+
+import com.destiny.entity.Interacao;
+import com.destiny.service.InteracaoService;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping ("interacoes")
+public class InteracaoController {
+
+    private final InteracaoService interacaoService;
+
+    public InteracaoController(InteracaoService interacaoService) {
+        this.interacaoService = interacaoService;
+    }
+
+    @GetMapping
+    public List<Interacao> buscar (){
+        return interacaoService.buscarInteracao();
+    }
+
+    @PostMapping
+    public Interacao cadastrar (@RequestBody Interacao interacao){
+        return interacaoService.cadastrarInteracao(interacao);
+    }
+
+    @DeleteMapping ("/{idInteracao}")
+    public void deletar (@PathVariable ("idInteracao")Long idInteracao){
+        interacaoService.deletarInteracao(idInteracao);
+    }
+}
