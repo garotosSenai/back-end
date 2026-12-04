@@ -1,0 +1,33 @@
+package com.destiny.controller;
+
+import com.destiny.entity.Match;
+import com.destiny.service.MatchService;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping ("matches")
+public class MatchController {
+
+    private final MatchService matchService;
+
+    public MatchController(MatchService matchService) {
+        this.matchService = matchService;
+    }
+
+    @GetMapping
+    public List<Match> buscar (){
+        return matchService.buscarMatch();
+    }
+
+    @PostMapping
+    public Match cadastrar (@RequestBody Match match){
+        return matchService.cadastrarMatch(match);
+    }
+
+    @DeleteMapping ("/{idMatch}")
+    public void deletar (@PathVariable("idMatch") Long idMatch){
+        matchService.deletarMatch(idMatch);
+    }
+}
