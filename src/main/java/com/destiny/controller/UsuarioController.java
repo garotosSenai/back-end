@@ -26,13 +26,13 @@ public class UsuarioController {
         usuarioService.cadastrarUsuario(usuario);
     }
 
-    @DeleteMapping ("/{id}")
-    public void deletar (@PathVariable Long id){
-        usuarioService.deletarUsuario(id);
+    @DeleteMapping ("/{idUsuario}")
+    public void deletar (@PathVariable("idUsuario") Long idUsuario){
+        usuarioService.deletarUsuario(idUsuario);
     }
 
     @PutMapping ("/{id}")
-    public void alterar (@PathVariable Long id, @RequestBody Usuario u){
+    public void alterar (@PathVariable("idUsuario") Long id, @RequestBody Usuario u){
         usuarioService.alterarUsuario(id, u);
     }
 }
