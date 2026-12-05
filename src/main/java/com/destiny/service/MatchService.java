@@ -5,6 +5,7 @@ import com.destiny.repository.MatchRepository;
 import com.destiny.repository.UsuarioRepository;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -42,6 +43,7 @@ public class MatchService {
         }
         match.setIdMatch(null);
         match.setAtivo(true);
+        match.setCriadoEm(LocalDateTime.now());
         return matchRepository.save(match);
     }
 

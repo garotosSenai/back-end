@@ -6,6 +6,7 @@ import com.destiny.repository.UsuarioRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -30,6 +31,7 @@ public class PerfilService {
         }
         perfil.setIdPerfil(null);
         perfil.setIdUsuario(idUsuario);
+        perfil.setCriadoEm(LocalDateTime.now());
         return perfilRepository.save(perfil);
     }
 
@@ -56,7 +58,6 @@ public class PerfilService {
         p.setOrientacaoSexual(perfil.getOrientacaoSexual());
         p.setMostrarOrientacao(perfil.isMostrarOrientacao());
         p.setTipoRelacionamento(perfil.getTipoRelacionamento());
-
         return perfilRepository.save(p);
     }
 }

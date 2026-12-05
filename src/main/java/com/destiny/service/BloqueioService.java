@@ -5,6 +5,7 @@ import com.destiny.repository.BloqueioRepository;
 import com.destiny.repository.UsuarioRepository;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -32,7 +33,8 @@ public class BloqueioService {
             if (!usuarioRepository.existsById(bloqueio.getIdBloqueado())) {
                 throw new RuntimeException("Usuário bloqueado não encontrado");
             }
-        bloqueio.setIdBloqueio(null);
+            bloqueio.setIdBloqueio(null);
+            bloqueio.setCriadoEm(LocalDateTime.now());
         return bloqueioRepository.save(bloqueio);
     }
 

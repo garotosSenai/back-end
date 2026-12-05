@@ -5,6 +5,7 @@ import com.destiny.repository.InteracaoRepository;
 import com.destiny.repository.UsuarioRepository;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -36,6 +37,7 @@ public class InteracaoService {
             throw new RuntimeException("O Usuário não pode interagir consigo mesmo");
         }
         interacao.setIdInteracao(null);
+        interacao.setCriadoEm(LocalDateTime.now());
         return interacaoRepository.save(interacao);
     }
 

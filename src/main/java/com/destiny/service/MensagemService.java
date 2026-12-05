@@ -18,4 +18,5 @@ public class MensagemService {
     public List<Mensagem> buscarMensagem (){
         return mensagemRepository.findAll();
     }
+
 }

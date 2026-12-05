@@ -6,6 +6,7 @@ import com.destiny.repository.DenunciaRepository;
 import com.destiny.repository.UsuarioRepository;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -35,6 +36,7 @@ public class DenunciaService {
         }
         denuncia.setStatus(StatusDenuncia.PENDENTE);
         denuncia.setIdDenuncia(null);
+        denuncia.setCriadoEm(LocalDateTime.now());
         return denunciaRepository.save(denuncia);
     }
 
@@ -49,7 +51,7 @@ public class DenunciaService {
     public Denuncia alterarDenuncia (Long idDenuncia, Denuncia denuncia){
         Denuncia d = denunciaRepository.findById(idDenuncia).orElseThrow(() -> new RuntimeException("Denúncia não encontrada"));
         if (d.getStatus() != StatusDenuncia.PENDENTE){
-            throw new RuntimeException("Não é possível alterar denúncias que já estáo em análise");
+            throw new RuntimeException("Não é possível alterar denúncias que já estão em análise");
         }
         d.setMotivo(denuncia.getMotivo());
         d.setDescricao(denuncia.getDescricao());
