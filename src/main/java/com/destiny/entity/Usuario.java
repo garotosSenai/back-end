@@ -1,6 +1,8 @@
 package com.destiny.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -9,8 +11,12 @@ public class Usuario {
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idUsuario;
+    @NotBlank @Email @Size (max = 255)
     private String email;
+    @NotBlank @Size (min = 8, max = 20)
+    @Column (nullable = false)
     private String senha;
+    @NotNull @Past
     private LocalDate dataNascimento;
     private LocalDateTime criadoEm;
     private boolean ativo;

@@ -4,6 +4,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 import java.time.LocalDateTime;
 
@@ -12,8 +15,11 @@ public class Mensagem {
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idMensagem;
+    @NotNull
     private Long idMatch;
+    @NotNull
     private Long idRemetente;
+    @NotBlank @Size (max= 1000)
     private String conteudo;
     private LocalDateTime enviadaEm;
     private LocalDateTime visualizadaEm;

@@ -2,6 +2,7 @@ package com.destiny.entity;
 
 import com.destiny.entity.enums.*;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 
 import java.time.LocalDateTime;
 import java.util.*;
@@ -11,23 +12,33 @@ public class Perfil {
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idPerfil;
+    @NotNull
     private Long idUsuario;
+    @NotBlank @Size (max = 255)
     private String nome;
-    @Enumerated(value = EnumType.STRING)
+    @NotNull @Enumerated(value = EnumType.STRING)
     private Genero genero;
+    @Size (max = 50)
     private String identidadeGenero;
     private boolean mostrarIdentidadeGenero;
+    @Size (max = 500)
     private String bio;
     @Embedded
     private Localizacao localizacao;
     private String  fotos;
+    @Min(100) @Max(250)
     private Integer alturaCm;
+    @Size (max = 50)
     private String signo;
+    @Size (max = 150)
     private String escolaridade;
+    @Size (max = 150)
     private String estadoProfissional;
+    @Size (max = 50)
     private String orientacaoSexual;
     private boolean mostrarOrientacao;
     private Long idHobbies;
+    @Size (max = 255)
     private String tipoRelacionamento;
     private LocalDateTime criadoEm;
 
