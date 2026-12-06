@@ -1,6 +1,7 @@
 package com.destiny.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDateTime;
 
@@ -10,7 +11,9 @@ public class Match {
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idMatch;
+    @NotNull
     private Long idUsuario1;
+    @NotNull
     private Long idUsuario2;
     private LocalDateTime criadoEm;
     private boolean ativo;
