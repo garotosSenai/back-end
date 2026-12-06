@@ -2,6 +2,7 @@ package com.destiny.entity;
 
 import com.destiny.entity.enums.*;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -12,17 +13,32 @@ public class PreferenciaBusca {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idPreferencia;
     private Long idUsuario;
-    //@ElementCollection = ajustar
-    @Transient //por enquanto deixar assim
+    @ElementCollection
+    @Enumerated(EnumType.STRING)
+    @CollectionTable(name = "preferencia_genero", joinColumns = @JoinColumn(name = "id_preferencia"))
+    @Column (name = "genero")
     private Set<Genero> generos = new HashSet<>();
+    @Min(18) @Max(99)
     private Integer idadeMinima = 18;
+    @Min(18) @Max(99)
     private Integer idadeMaxima = 99;
+    @Positive
     private Double distanciaMaximaKm = 50.0;
+    @Min(100) @Max(250)
     private Integer alturaMinimaCm;
+    @Min(100) @Max(250)
     private Integer alturaMaximaCm;
+    @Size(max = 100)
+    @Column(length = 100)
     private String signo;
+    @Size (max = 100)
+    @Column(length = 100)
     private String escolaridade;
+    @Size (max = 100)
+    @Column(length = 100)
     private String estadoProfissional;
+    @Size (max = 100)
+    @Column(length = 100)
     private String tipoRelacionamento;
 
     public PreferenciaBusca(){}
