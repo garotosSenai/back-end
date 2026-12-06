@@ -2,6 +2,7 @@ package com.destiny.entity;
 
 import com.destiny.entity.enums.TipoInteracao;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDateTime;
 
@@ -10,8 +11,11 @@ public class Interacao {
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idInteracao;
+    @NotNull
     private Long idOrigem;
+    @NotNull
     private Long idDestino;
+    @NotNull
     @Enumerated(EnumType.STRING)
     private TipoInteracao tipo;
     private LocalDateTime criadoEm;
