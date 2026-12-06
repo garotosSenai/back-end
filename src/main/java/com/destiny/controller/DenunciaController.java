@@ -2,6 +2,7 @@ package com.destiny.controller;
 
 import com.destiny.entity.Denuncia;
 import com.destiny.service.DenunciaService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -22,7 +23,7 @@ public class DenunciaController {
     }
 
     @PostMapping
-    public Denuncia cadastrar (@RequestBody Denuncia denuncia){
+    public Denuncia cadastrar (@Valid @RequestBody Denuncia denuncia){
         return denunciaService.cadastrarDenuncia(denuncia);
     }
 
@@ -32,7 +33,7 @@ public class DenunciaController {
     }
 
     @PutMapping ("/{idDenuncia}")
-    public Denuncia alterar (@PathVariable ("idDenuncia") Long idDenuncia, @RequestBody Denuncia denuncia){
+    public Denuncia alterar (@Valid @PathVariable ("idDenuncia") Long idDenuncia, @RequestBody Denuncia denuncia){
         return denunciaService.alterarDenuncia(idDenuncia, denuncia);
     }
 }

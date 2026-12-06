@@ -2,6 +2,7 @@ package com.destiny.controller;
 
 import com.destiny.entity.PreferenciaBusca;
 import com.destiny.service.PreferenciaBuscaService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -22,7 +23,7 @@ public class PreferenciaBuscaController {
     }
 
     @PostMapping
-    public PreferenciaBusca cadastrar (@RequestBody PreferenciaBusca preferenciaBusca){
+    public PreferenciaBusca cadastrar (@Valid @RequestBody PreferenciaBusca preferenciaBusca){
         return  preferenciaBuscaService.cadastrar(preferenciaBusca.getIdUsuario(), preferenciaBusca);
     }
 
@@ -32,7 +33,7 @@ public class PreferenciaBuscaController {
     }
 
     @PutMapping ("/{idPreferencia}")
-    public PreferenciaBusca alterar (@PathVariable ("idPreferencia") Long idPreferencia, @RequestBody PreferenciaBusca preferenciaBusca){
+    public PreferenciaBusca alterar (@Valid @PathVariable ("idPreferencia") Long idPreferencia, @RequestBody PreferenciaBusca preferenciaBusca){
         return preferenciaBuscaService.alterar(idPreferencia, preferenciaBusca);
     }
 }

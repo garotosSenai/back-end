@@ -2,6 +2,7 @@ package com.destiny.controller;
 
 import com.destiny.entity.Match;
 import com.destiny.service.MatchService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -22,7 +23,7 @@ public class MatchController {
     }
 
     @PostMapping
-    public Match cadastrar (@RequestBody Match match){
+    public Match cadastrar (@Valid @RequestBody Match match){
         return matchService.cadastrarMatch(match);
     }
 

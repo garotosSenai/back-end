@@ -2,6 +2,7 @@ package com.destiny.controller;
 
 import com.destiny.entity.Bloqueio;
 import com.destiny.service.BloqueioService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -22,7 +23,7 @@ public class BloqueioController {
     }
 
     @PostMapping
-    public Bloqueio cadastrar (@RequestBody Bloqueio bloqueio){
+    public Bloqueio cadastrar (@Valid @RequestBody Bloqueio bloqueio){
         return bloqueioService.cadastrarBloqueio(bloqueio);
     }
 

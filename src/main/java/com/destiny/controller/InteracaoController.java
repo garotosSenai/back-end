@@ -2,6 +2,7 @@ package com.destiny.controller;
 
 import com.destiny.entity.Interacao;
 import com.destiny.service.InteracaoService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -22,7 +23,7 @@ public class InteracaoController {
     }
 
     @PostMapping
-    public Interacao cadastrar (@RequestBody Interacao interacao){
+    public Interacao cadastrar (@Valid @RequestBody Interacao interacao){
         return interacaoService.cadastrarInteracao(interacao);
     }
 
