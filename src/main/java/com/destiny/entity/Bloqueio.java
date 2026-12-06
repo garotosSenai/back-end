@@ -1,6 +1,7 @@
 package com.destiny.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDateTime;
 
@@ -9,7 +10,9 @@ public class Bloqueio {
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idBloqueio;
+    @NotNull
     private Long idBloqueador;
+    @NotNull
     private Long idBloqueado;
     private LocalDateTime criadoEm;
 
