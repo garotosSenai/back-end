@@ -41,6 +41,9 @@ public class MatchService {
             match.setIdUsuario1(match.getIdUsuario2());
             match.setIdUsuario2(idTemporario);
         }
+        if (matchRepository.existsByIdUsuario1AndIdUsuario2(match.getIdUsuario1(), match.getIdUsuario2())) {
+            throw new RuntimeException("Match já existe");
+        }
         match.setIdMatch(null);
         match.setAtivo(true);
         match.setCriadoEm(LocalDateTime.now());
