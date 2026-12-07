@@ -2,6 +2,8 @@ package com.destiny.destiny.entity;
 import com.destiny.destiny.entity.enums.MotivoDenuncia;
 import com.destiny.destiny.entity.enums.StatusDenuncia;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 import java.time.LocalDateTime;
 
@@ -12,10 +14,15 @@ public class Denuncia {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idDenuncia;
+    @NotNull
     private Long idDenunciante;
+    @NotNull
     private Long idDenunciado;
+    @NotNull
     @Enumerated(EnumType.STRING)
     private MotivoDenuncia motivo;
+    @Size(max = 500)
+    @Column(length = 500)
     private String descricao;
     private LocalDateTime criadoEm;
     @Enumerated(EnumType.STRING)
