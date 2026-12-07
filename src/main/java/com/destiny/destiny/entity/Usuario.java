@@ -1,5 +1,6 @@
 package com.destiny.destiny.entity;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 
@@ -13,9 +14,11 @@ public class Usuario {
     private Long idUsuario;
     @NotBlank(message = "O e-mail é obrigatório")
     @Email
+    @Size(max = 150)
+    @Column(unique = true, nullable = false, length = 150)
     private String email;
-    @NotBlank(message = "A senha é obrigatória")
-    @Size(min = 6, message = "A senha deve ter no mínimo 6 caracteres")
+    @NotBlank @Size (min = 8, max= 100)
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String senha;
     @NotNull(message = "A data de nascimento é obrigatória")
     @Past(message = "A data de nascimento deve estar no passado")
