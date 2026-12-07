@@ -19,22 +19,30 @@ public class PerfilController {
     }
 
     @GetMapping
-    public List<Perfil> buscar() {
-        return perfilService.buscarPerfil();
+    public List<Perfil> buscar(@RequestParam(required = false) Long idVisualizador) {
+        return perfilService.buscarPerfil(idVisualizador);
+    }
+
+    @GetMapping("/{id}")
+    public Perfil buscarPorId(@PathVariable Long id, @RequestParam(required = false) Long idVisualizador) {
+        return perfilService.buscarPerfilPorId(id, idVisualizador);
     }
 
     @PostMapping
-    public void cadastrar(@RequestBody @Valid Perfil perfil) {
-        perfilService.cadastrarPerfil(perfil);
+    public Perfil cadastrar(@Valid @RequestBody Perfil perfil) {
+        return perfilService.cadastrarPerfil(perfil.getIdUsuario(), perfil);
     }
 
-    @PutMapping("/{id}")
-    public void alterar(@PathVariable Long id, @RequestBody Perfil perfil) {
-        perfilService.alterarPerfil(id, perfil);
+
+    @PutMapping("/{idPerfil}")
+    public Perfil alterar(@PathVariable("idPerfil") Long idPerfil, @RequestBody Perfil perfil) {
+        return perfilService.alterarPerfil(idPerfil, perfil);
     }
 
-    @DeleteMapping("/{id}")
-    public void deletar(@PathVariable Long id) {
-        perfilService.deletarPerfil(id);
+
+    @DeleteMapping("/{idPerfil}")
+    public void deletar(@PathVariable("idPerfil") Long idPerfil) {
+        perfilService.deletarPerfil(idPerfil);
     }
+
 }

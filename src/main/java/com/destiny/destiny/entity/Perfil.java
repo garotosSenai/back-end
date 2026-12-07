@@ -3,8 +3,7 @@ package com.destiny.destiny.entity;
 import com.destiny.destiny.entity.Localizacao;
 import com.destiny.destiny.entity.enums.Genero;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.*;
 
 import java.util.*;
 
@@ -13,26 +12,41 @@ public class Perfil {
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idPerfil;
-    @NotBlank(message = "O nome é obrigatório")
     private Long idUsuario;
-    @NotBlank(message = "O nome é obrigatório")
+    @NotBlank @Size(max = 150)
+    @Column(length = 150)
     private String nome;
-    @Enumerated(value = EnumType.STRING)
     @NotNull
+    @Enumerated(value = EnumType.STRING)
     private Genero genero;
+    @Size(max = 100)
+    @Column(length = 100)
     private String identidadeGenero;
     private boolean mostrarIdentidadeGenero;
+    @Size(max = 500)
+    @Column(length = 500)
     private String bio;
     @Embedded
     private Localizacao localizacao;
     private String  fotos;
+    @Min(100) @Max(250)
     private Integer alturaCm;
+    @Size(max = 100)
+    @Column(length = 100)
     private String signo;
+    @Size(max = 100)
+    @Column(length = 100)
     private String escolaridade;
+    @Size (max = 100)
+    @Column(length = 100)
     private String estadoProfissional;
+    @Size (max = 100)
+    @Column(length = 100)
     private String orientacaoSexual;
     private boolean mostrarOrientacao;
     private Long idHobbies;
+    @Size (max = 100)
+    @Column(length = 100)
     private String tipoRelacionamento;
 
     public Perfil (){}

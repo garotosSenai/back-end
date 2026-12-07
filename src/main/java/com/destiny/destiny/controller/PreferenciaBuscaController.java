@@ -16,25 +16,24 @@ public class PreferenciaBuscaController {
         this.preferenciaBuscaService = preferenciaBuscaService;
     }
 
-
     @GetMapping
-    public List<PreferenciaBusca> buscarPreferencia(){
+    public List<PreferenciaBusca> buscarPreferencia() {
         return preferenciaBuscaService.buscarPreferencia();
     }
 
-    @PostMapping
-    public void cadastrarPreferencia(@RequestBody @Valid PreferenciaBusca p){
-        preferenciaBuscaService.cadastrarPreferencia(p);
+    @PostMapping("/usuario/{idUsuario}")
+    public PreferenciaBusca cadastrar(@PathVariable Long idUsuario, @RequestBody @Valid PreferenciaBusca p) {
+        return preferenciaBuscaService.cadastrar(idUsuario, p);
     }
 
     @PutMapping("/{id}")
-    public void alterarPreferencia(@PathVariable Long id, @RequestBody PreferenciaBusca p){
-        preferenciaBuscaService.alterarPreferencia(id, p);
+    public PreferenciaBusca alterar(@PathVariable Long id, @RequestBody PreferenciaBusca p) {
+        return preferenciaBuscaService.alterar(id, p);
     }
-
 
     @DeleteMapping("/{id}")
-    public void deletarPrefencia(@PathVariable Long id) {
-        preferenciaBuscaService.deletarPrefencia(id);
+    public void deletar(@PathVariable Long id) {
+        preferenciaBuscaService.deletar(id);
     }
+
 }
