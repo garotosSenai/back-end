@@ -1,45 +1,70 @@
 package com.destiny.destiny.service;
 
+import com.destiny.destiny.entity.Match;
 import com.destiny.destiny.entity.Mensagem;
+import com.destiny.destiny.repository.MatchRepository;
 import com.destiny.destiny.repository.MensagemRepository;
+import com.destiny.destiny.repository.UsuarioRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
+import java.time.LocalDateTime;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class MensagemService {
 
     private final MensagemRepository mensagemRepository;
+    private final UsuarioRepository usuarioRepository;
+    private final MatchRepository matchRepository;
 
-    public MensagemService(MensagemRepository mensagemRepository) {
+    public MensagemService(MensagemRepository mensagemRepository, UsuarioRepository usuarioRepository, MatchRepository matchRepository) {
         this.mensagemRepository = mensagemRepository;
+        this.usuarioRepository = usuarioRepository;
+        this.matchRepository = matchRepository;
     }
 
     public List<Mensagem> buscarMensagem() {
-        List<Mensagem> mensagemList = new ArrayList<>();
         return mensagemRepository.findAll();
     }
 
-    public Mensagem cadastrarMensagem(Mensagem mensagem) {
+    public Mensagem cadastrarMensagem (Mensagem mensagem){
+        if (mensagem.getIdMatch() == null || mensagem.getIdRemetente() == null) {
+            throw new RuntimeException("Informe idMatch e idRemetente");
+        }
+        if (mensagem.getConteudo() == null || mensagem.getConteudo().isBlank()) {
+            throw new RuntimeException("A mensagem não pode estar vazia");
+        }
+        if (!usuarioRepository.existsById(mensagem.getIdRemetente())){
+            throw new RuntimeException("O remetente não encontrado");
+        }
+        Match match = matchRepository.findById(mensagem.getIdMatch())
+                .orElseThrow(() -> new RuntimeException("Match não encontrado"));
+        boolean remetenteMatch = (mensagem.getIdRemetente().equals(match.getIdUsuario1())
+                || mensagem.getIdRemetente().equals(match.getIdUsuario2()));
+        if (!remetenteMatch) {
+            throw new RuntimeException("O remetente não faz parte do match");
+        }
+        mensagem.setIdMensagem(null);
+        mensagem.setEnviadaEm(LocalDateTime.now());
+        mensagem.setVisualizadaEm(null);
         return mensagemRepository.save(mensagem);
     }
 
+
     @Transactional
-    public void alterarMensagem(@PathVariable Long idMensagem, @RequestBody Mensagem mensagem) {
-        Mensagem m = mensagemRepository.getReferenceById(idMensagem);
-        m.setIdMatch(mensagem.getIdMatch());
-        m.setIdRemetente(mensagem.getIdRemetente());
-        m.setConteudo(mensagem.getConteudo());
-        m.setEnviadaEm(mensagem.getEnviadaEm());
-        m.setVisualizadaEm(mensagem.getVisualizadaEm());
-        mensagemRepository.save(m);
+    public Mensagem marcarComoVisualizada(Long idMensagem) {
+        Mensagem mensagem = mensagemRepository.findById(idMensagem)
+                .orElseThrow(() -> new RuntimeException("Mensagem não encontrada"));
+
+        if (mensagem.getVisualizadaEm() == null) {
+            mensagem.setVisualizadaEm(LocalDateTime.now());
+        }
+
+        return mensagemRepository.save(mensagem);
     }
 
-    public void deletarMensagem(@PathVariable Long idMensagem) {
+    public void deletarMensagem( Long idMensagem) {
         mensagemRepository.deleteById(idMensagem);
     }
 }

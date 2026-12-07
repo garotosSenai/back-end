@@ -2,6 +2,7 @@ package com.destiny.destiny.controller;
 
 import com.destiny.destiny.entity.Mensagem;
 import com.destiny.destiny.service.MensagemService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -17,18 +18,24 @@ public class MensagemController {
     }
 
     @GetMapping
-    public List<Mensagem> buscarMensagem(){
+    public List<Mensagem> buscarMensagem() {
         return mensagemService.buscarMensagem();
     }
 
     @PostMapping
-    public void cadastrar (@RequestBody Mensagem mensagem){
-        mensagemService.cadastrarMensagem(mensagem);
+    public Mensagem cadastrarMensagem(@RequestBody @Valid Mensagem mensagem) {
+        return mensagemService.cadastrarMensagem(mensagem);
     }
 
-    @PutMapping ("/{id}")
-    public void alterarMensagem(@PathVariable Long id, @RequestBody Mensagem mensagem){
-        mensagemService.alterarMensagem(id, mensagem);
+    @PutMapping("/{id}/visualizar")
+    public Mensagem marcarComoVisualizada(@PathVariable Long id) {
+        return mensagemService.marcarComoVisualizada(id);
     }
 
+    @DeleteMapping("/{id}")
+    public void deletarMensagem(@PathVariable Long id) {
+        mensagemService.deletarMensagem(id);
+    }
 }
+
+

@@ -1,44 +1,54 @@
 package com.destiny.destiny.service;
 
 import com.destiny.destiny.entity.Match;
-import com.destiny.destiny.entity.Mensagem;
 import com.destiny.destiny.repository.MatchRepository;
-import jakarta.transaction.Transactional;
+import com.destiny.destiny.repository.UsuarioRepository;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
+import java.time.LocalDateTime;
 
-import java.util.ArrayList;
 import java.util.List;
+
 
 @Service
 public class MatchService {
-    private final MatchRepository matchRepository;
 
-    public MatchService(MatchRepository matchRepository) {
+    private final MatchRepository matchRepository;
+    private final UsuarioRepository usuarioRepository;
+
+    public MatchService(MatchRepository matchRepository, UsuarioRepository usuarioRepository) {
         this.matchRepository = matchRepository;
+        this.usuarioRepository = usuarioRepository;
     }
 
-    public List<Match> buscarMatch () {
-        List<Match> matchList = new ArrayList<>();
+    public List<Match> buscarMatch (){
         return matchRepository.findAll();
     }
 
-    public Match cadastrarMatch(Match match) {
+    public Match cadastrarMatch (Match match){
+        if (match.getIdUsuario1() == null || match.getIdUsuario2() == null){
+            throw new RuntimeException("Informe o idUsuario1 e idUsuario2");
+        }
+        if (match.getIdUsuario1().equals(match.getIdUsuario2())){
+            throw new RuntimeException("Usuário não pode dar match consigo mesmo");
+        }
+        if (!usuarioRepository.existsById(match.getIdUsuario1())){
+            throw new RuntimeException("Usuário 1 não encontrado");
+        }
+        if (!usuarioRepository.existsById(match.getIdUsuario2())){
+            throw new RuntimeException("Usuário 2 não encontrado");
+        }
+        if (match.getIdUsuario1() > match.getIdUsuario2()){
+            Long idTemporario = match.getIdUsuario1();
+            match.setIdUsuario1(match.getIdUsuario2());
+            match.setIdUsuario2(idTemporario);
+        }
+        match.setIdMatch(null);
+        match.setAtivo(true);
+        match.setCriadoEm(LocalDateTime.now());
         return matchRepository.save(match);
     }
 
-    @Transactional
-    public void alterarMatch(@PathVariable Long idMatch, @RequestBody Match match) {
-        Match m = matchRepository.getReferenceById(idMatch);
-        m.setIdUsuario1(match.getIdUsuario1());
-        m.setIdUsuario2(match.getIdUsuario2());
-        m.setAtivo(match.isAtivo());
-        matchRepository.save(m);
-    }
-
-    public void deletarMatch(@PathVariable Long idMatch) {
+    public void deletarMatch (Long idMatch){
         matchRepository.deleteById(idMatch);
     }
 }
-

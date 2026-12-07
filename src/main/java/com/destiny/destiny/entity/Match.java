@@ -11,9 +11,9 @@ public class Match {
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idMatch;
-    @NotNull(message = "O ID do usuário 1 é obrigatório")
+    @NotNull
     private Long idUsuario1;
-    @NotNull(message = "O ID do usuário 2 é obrigatório")
+    @NotNull
     private Long idUsuario2;
     private LocalDateTime criadoEm;
     private boolean ativo;
