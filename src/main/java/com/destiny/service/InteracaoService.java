@@ -36,6 +36,9 @@ public class InteracaoService {
         if (interacao.getIdOrigem().equals(interacao.getIdDestino())){
             throw new RuntimeException("O Usuário não pode interagir consigo mesmo");
         }
+        if (interacaoRepository.existsByIdOrigemAndIdDestino(interacao.getIdOrigem(), interacao.getIdDestino())) {
+            throw new RuntimeException("Interação já registrada");
+        }
         interacao.setIdInteracao(null);
         interacao.setCriadoEm(LocalDateTime.now());
         return interacaoRepository.save(interacao);

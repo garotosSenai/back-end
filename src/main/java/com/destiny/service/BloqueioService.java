@@ -33,6 +33,9 @@ public class BloqueioService {
             if (!usuarioRepository.existsById(bloqueio.getIdBloqueado())) {
                 throw new RuntimeException("Usuário bloqueado não encontrado");
             }
+            if (bloqueioRepository.existsByIdBloqueadorAndIdBloqueado(bloqueio.getIdBloqueador(), bloqueio.getIdBloqueado())) {
+            throw new RuntimeException("Bloqueio já existe");
+            }
             bloqueio.setIdBloqueio(null);
             bloqueio.setCriadoEm(LocalDateTime.now());
         return bloqueioRepository.save(bloqueio);

@@ -6,4 +6,6 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface InteracaoRepository extends JpaRepository<Interacao, Long> {
+
+    boolean existsByIdOrigemAndIdDestino(Long idOrigem, Long idDestino);
 }
