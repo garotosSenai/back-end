@@ -1,7 +1,9 @@
 package com.destiny.service;
 
+import com.destiny.config.SegurancaConfig;
 import com.destiny.entity.Usuario;
 import com.destiny.repository.UsuarioRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -11,9 +13,11 @@ import java.util.List;
 public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public UsuarioService(UsuarioRepository usuarioRepository) {
+    public UsuarioService(UsuarioRepository usuarioRepository, PasswordEncoder passwordEncoder) {
         this.usuarioRepository = usuarioRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     public List<Usuario> buscarUsuario() {
@@ -22,6 +26,7 @@ public class UsuarioService {
 
     public Usuario cadastrarUsuario(Usuario usuario) {
         usuario.setIdUsuario(null);
+        usuario.setSenha(passwordEncoder.encode(usuario.getSenha()));
         usuario.setAtivo(true);
         usuario.setCriadoEm(LocalDateTime.now());
         return usuarioRepository.save(usuario);
@@ -36,7 +41,7 @@ public class UsuarioService {
                 .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
 
         u.setEmail(usuario.getEmail());
-        u.setSenha(usuario.getSenha());
+        u.setSenha(passwordEncoder.encode(usuario.getSenha()));
         u.setDataNascimento(usuario.getDataNascimento());
         return usuarioRepository.save(u);
     }

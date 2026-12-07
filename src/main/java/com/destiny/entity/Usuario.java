@@ -1,5 +1,6 @@
 package com.destiny.entity;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 
@@ -14,6 +15,7 @@ public class Usuario {
     @NotBlank @Email @Size (max = 150)
     @Column(unique = true, nullable = false, length = 150)
     private String email;
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @NotBlank @Size (min = 8, max = 100)
     @Column(nullable = false, length = 100)
     private String senha;
