@@ -1,6 +1,7 @@
 package com.destiny.service;
 
 import com.destiny.entity.Match;
+import com.destiny.entity.Mensagem;
 import com.destiny.repository.MatchRepository;
 import com.destiny.repository.UsuarioRepository;
 import org.springframework.stereotype.Service;
@@ -51,6 +52,8 @@ public class MatchService {
     }
 
     public void deletarMatch (Long idMatch){
-        matchRepository.deleteById(idMatch);
+        Match matchlExistente = matchRepository.findById(idMatch)
+                .orElseThrow(() -> new RuntimeException("Match não encontrado"));
+        matchRepository.delete(matchlExistente);
     }
 }

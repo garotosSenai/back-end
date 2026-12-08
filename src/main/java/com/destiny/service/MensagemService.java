@@ -2,6 +2,7 @@ package com.destiny.service;
 
 import com.destiny.entity.Match;
 import com.destiny.entity.Mensagem;
+import com.destiny.entity.Perfil;
 import com.destiny.repository.MatchRepository;
 import com.destiny.repository.MensagemRepository;
 import com.destiny.repository.UsuarioRepository;
@@ -65,6 +66,8 @@ public class MensagemService {
 
     @Transactional
     public void deletarMensagem (Long idMensagem){
-        mensagemRepository.deleteById(idMensagem);
+        Mensagem mensagemlExistente = mensagemRepository.findById(idMensagem)
+                .orElseThrow(() -> new RuntimeException("Mensagem não encontrada"));
+        mensagemRepository.delete(mensagemlExistente);
     }
 }

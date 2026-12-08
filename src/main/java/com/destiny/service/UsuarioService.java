@@ -35,8 +35,10 @@ public class UsuarioService {
     }
 
     @Transactional
-    public void deletarUsuario(Long id) {
-        usuarioRepository.deleteById(id);
+    public void deletarUsuario(Long idUsuario) {
+        Usuario usuarioExistente = usuarioRepository.findById(idUsuario)
+                        .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
+        usuarioRepository.delete(usuarioExistente);
     }
 
     @Transactional
