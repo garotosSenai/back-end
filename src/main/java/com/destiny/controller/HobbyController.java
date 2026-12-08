@@ -33,7 +33,7 @@ public class HobbyController {
     }
 
     @PutMapping ("/{idHobby}")
-    public Hobby alterar (@Valid @PathVariable ("idHobby") Long idHobby, @RequestBody Hobby hobby){
+    public Hobby alterar (@PathVariable ("idHobby") Long idHobby, @Valid @RequestBody Hobby hobby){
         return hobbyService.alterarHobby(idHobby, hobby);
     }
 }

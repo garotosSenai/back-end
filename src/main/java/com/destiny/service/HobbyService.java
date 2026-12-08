@@ -28,9 +28,9 @@ public class HobbyService {
 
     @Transactional
     public void deletarHobby (Long idHobby){
-        Hobby existente = hobbyRepository.findById(idHobby)
+        Hobby hobbyExistente = hobbyRepository.findById(idHobby)
                 .orElseThrow(() -> new RuntimeException("Hobby não encontrado"));
-        hobbyRepository.delete(existente);
+        hobbyRepository.delete(hobbyExistente);
     }
 
     @Transactional
