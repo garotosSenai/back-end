@@ -18,22 +18,22 @@ public class HobbyController {
     }
 
     @GetMapping
-    public List<Hobby> buscarHobby (){
+    public List<Hobby> buscar (){
         return hobbyService.buscarHobby();
     }
 
     @PostMapping
-    public Hobby cadastrarHobby (@Valid @RequestBody Hobby hobby){
+    public Hobby cadastrar (@Valid @RequestBody Hobby hobby){
         return hobbyService.cadastrarHobby(hobby);
     }
 
     @DeleteMapping ("/{idHobby}")
-    public void deletarHobby (@PathVariable ("idHobby") Long idHobby){
+    public void deletar (@PathVariable ("idHobby") Long idHobby){
         hobbyService.deletarHobby(idHobby);
     }
 
     @PutMapping ("/{idHobby}")
-    public Hobby alterarHobby (@Valid @PathVariable ("idHobby") Long idHobby, @RequestBody Hobby hobby){
+    public Hobby alterar (@Valid @PathVariable ("idHobby") Long idHobby, @RequestBody Hobby hobby){
         return hobbyService.alterarHobby(idHobby, hobby);
     }
 }
