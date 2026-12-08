@@ -4,6 +4,7 @@ import com.destiny.entity.PreferenciaBusca;
 import com.destiny.repository.PreferenciaBuscaRepository;
 import com.destiny.repository.UsuarioRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -22,6 +23,7 @@ public class PreferenciaBuscaService {
         return preferenciaBuscaRepository.findAll();
     }
 
+    @Transactional
     public PreferenciaBusca cadastrar (Long idUsuario, PreferenciaBusca preferencia){
         if (!usuarioRepository.existsById(idUsuario)){
             throw new RuntimeException("Usuário não encontrado");
@@ -31,10 +33,12 @@ public class PreferenciaBuscaService {
         return preferenciaBuscaRepository.save(preferencia);
     }
 
+    @Transactional
     public void deletar (Long idPreferencia){
         preferenciaBuscaRepository.deleteById(idPreferencia);
     }
 
+    @Transactional
     public PreferenciaBusca alterar (Long idPreferencia, PreferenciaBusca preferencia){
         PreferenciaBusca p = preferenciaBuscaRepository.findById(idPreferencia).orElseThrow(() -> new RuntimeException("Preferência não encontrada"));
 

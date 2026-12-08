@@ -5,6 +5,7 @@ import com.destiny.entity.Usuario;
 import com.destiny.repository.UsuarioRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -24,6 +25,7 @@ public class UsuarioService {
         return usuarioRepository.findAll();
     }
 
+    @Transactional
     public Usuario cadastrarUsuario(Usuario usuario) {
         usuario.setIdUsuario(null);
         usuario.setSenha(passwordEncoder.encode(usuario.getSenha()));
@@ -32,10 +34,12 @@ public class UsuarioService {
         return usuarioRepository.save(usuario);
     }
 
+    @Transactional
     public void deletarUsuario(Long id) {
         usuarioRepository.deleteById(id);
     }
 
+    @Transactional
     public Usuario alterarUsuario(Long id, Usuario usuario) {
         Usuario u = usuarioRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
