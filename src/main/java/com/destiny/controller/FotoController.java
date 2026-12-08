@@ -19,7 +19,7 @@ public class FotoController {
 
     @GetMapping
     public List<Foto> buscar (){
-        return fotoService.buscarFotos();
+        return fotoService.buscarFoto();
     }
 
     @PostMapping

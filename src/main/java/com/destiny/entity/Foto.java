@@ -16,7 +16,7 @@ public class Foto {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idFoto;
     @NotNull
-    private Long idUsuario;
+    private Long idPerfil;
     @NotBlank @Size (max = 500)
     private String url;
     private LocalDateTime criadoEm;
@@ -36,12 +36,12 @@ public class Foto {
         this.idFoto = idFoto;
     }
 
-    public Long getIdUsuario() {
-        return idUsuario;
+    public Long getIdPerfil() {
+        return idPerfil;
     }
 
-    public void setIdUsuario(Long idUsuario) {
-        this.idUsuario = idUsuario;
+    public void setIdPerfil(Long idPerfil) {
+        this.idPerfil = idPerfil;
     }
 
     public String getUrl() {

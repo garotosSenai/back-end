@@ -1,10 +1,8 @@
 package com.destiny.service;
 
 import com.destiny.entity.Foto;
-import com.destiny.entity.Hobby;
-import com.destiny.entity.Usuario;
 import com.destiny.repository.FotoRepository;
-import com.destiny.repository.UsuarioRepository;
+import com.destiny.repository.PerfilRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -15,21 +13,21 @@ import java.util.List;
 public class FotoService {
 
     private final FotoRepository fotoRepository;
-    private final UsuarioRepository usuarioRepository;
+    private final PerfilRepository perfilRepository;
 
-    public FotoService(FotoRepository fotoRepository, UsuarioRepository usuarioRepository) {
+    public FotoService(FotoRepository fotoRepository, PerfilRepository perfilRepository) {
         this.fotoRepository = fotoRepository;
-        this.usuarioRepository = usuarioRepository;
+        this.perfilRepository = perfilRepository;
     }
 
-    public List<Foto> buscarFotos (){
+    public List<Foto> buscarFoto (){
         return fotoRepository.findAll();
     }
 
     @Transactional
     public Foto cadastrarFoto (Foto foto){
-        if (!usuarioRepository.existsById(foto.getIdUsuario())){
-            throw new RuntimeException("Usuário não existe");
+        if (!perfilRepository.existsById(foto.getIdPerfil())){
+            throw new RuntimeException("Perfil não existe");
         }
         foto.setIdFoto(null);
         foto.setCriadoEm(LocalDateTime.now());
@@ -40,7 +38,7 @@ public class FotoService {
     public void deletarFoto (Long idFoto){
         Foto fotoExistente = fotoRepository.findById(idFoto)
                 .orElseThrow(() -> new RuntimeException("Foto não encontrada"));
-        fotoRepository.deleteById(idFoto);
+        fotoRepository.delete(fotoExistente);
     }
 
     @Transactional
