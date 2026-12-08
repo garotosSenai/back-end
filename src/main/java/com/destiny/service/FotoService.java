@@ -1,6 +1,7 @@
 package com.destiny.service;
 
 import com.destiny.entity.Foto;
+import com.destiny.entity.Hobby;
 import com.destiny.entity.Usuario;
 import com.destiny.repository.FotoRepository;
 import com.destiny.repository.UsuarioRepository;
@@ -37,6 +38,8 @@ public class FotoService {
 
     @Transactional
     public void deletarFoto (Long idFoto){
+        Foto fotoExistente = fotoRepository.findById(idFoto)
+                .orElseThrow(() -> new RuntimeException("Foto não encontrada"));
         fotoRepository.deleteById(idFoto);
     }
 
