@@ -36,7 +36,9 @@ public class PerfilService {
     }
 
     public void deletarPerfil (Long idPerfil){
-        perfilRepository.deleteById(idPerfil);
+        Perfil perfilExistente = perfilRepository.findById(idPerfil)
+                        .orElseThrow(() -> new RuntimeException("Perfil não encontrado"));
+        perfilRepository.delete(perfilExistente);
     }
 
     @Transactional
@@ -50,7 +52,6 @@ public class PerfilService {
         p.setMostrarIdentidadeGenero(perfil.isMostrarIdentidadeGenero());
         p.setBio(perfil.getBio());
         p.setLocalizacao(perfil.getLocalizacao());
-        p.setFotos(perfil.getFotos());
         p.setAlturaCm(perfil.getAlturaCm());
         p.setSigno(perfil.getSigno());
         p.setEscolaridade(perfil.getEscolaridade());

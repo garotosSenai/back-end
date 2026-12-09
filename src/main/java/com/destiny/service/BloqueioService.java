@@ -1,6 +1,7 @@
 package com.destiny.service;
 
 import com.destiny.entity.Bloqueio;
+import com.destiny.entity.Mensagem;
 import com.destiny.repository.BloqueioRepository;
 import com.destiny.repository.UsuarioRepository;
 import org.springframework.stereotype.Service;
@@ -42,6 +43,8 @@ public class BloqueioService {
     }
 
     public void deletarBloqueio (Long idBloqueio){
-        bloqueioRepository.deleteById(idBloqueio);
+        Bloqueio bloqueioExistente = bloqueioRepository.findById(idBloqueio)
+                .orElseThrow(() -> new RuntimeException("Bloqueio não encontrado"));
+        bloqueioRepository.delete(bloqueioExistente);
     }
 }

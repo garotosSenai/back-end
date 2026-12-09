@@ -4,5 +4,7 @@ public enum StatusDenuncia {
     PENDENTE,
     EM_ANALISE,
     PROCEDENTE,
-    IMPROCEDENTE
+    IMPROCEDENTE,
+    RESOLVIDA,
+    CANCELADA
 }

@@ -31,4 +31,9 @@ public class MensagemController {
     public void deletar (@PathVariable ("idMensagem") Long idMensagem){
         mensagemService.deletarMensagem(idMensagem);
     }
+
+    @PutMapping ("/{idMensagem}/visualizar")
+    public Mensagem visualizar (@PathVariable ("idMensagem") Long idMensagem){
+        return mensagemService.visualizarMensagem(idMensagem);
+    }
 }

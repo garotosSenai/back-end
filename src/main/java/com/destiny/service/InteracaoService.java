@@ -1,6 +1,7 @@
 package com.destiny.service;
 
 import com.destiny.entity.Interacao;
+import com.destiny.entity.Mensagem;
 import com.destiny.repository.InteracaoRepository;
 import com.destiny.repository.UsuarioRepository;
 import org.springframework.stereotype.Service;
@@ -45,6 +46,8 @@ public class InteracaoService {
     }
 
     public void deletarInteracao (Long idInteracao){
-        interacaoRepository.deleteById(idInteracao);
+        Interacao interacaoExistente = interacaoRepository.findById(idInteracao)
+                .orElseThrow(() -> new RuntimeException("Interacao não encontrada"));
+        interacaoRepository.delete(interacaoExistente);
     }
 }

@@ -28,7 +28,6 @@ public class Perfil {
     private String bio;
     @Embedded
     private Localizacao localizacao;
-    private String fotos;
     @Min(100) @Max(250)
     private Integer alturaCm;
     @Size (max = 100)
@@ -52,7 +51,7 @@ public class Perfil {
 
     public Perfil (){}
 
-    public Perfil(Long idPerfil, Long idUsuario, String nome, Genero genero, String identidadeGenero, boolean mostrarIdentidadeGenero, String bio, Localizacao localizacao, String fotos, Integer alturaCm, String signo, String escolaridade, String estadoProfissional, String orientacaoSexual, boolean mostrarOrientacao, Long idHobbies, String tipoRelacionamento) {
+    public Perfil(Long idPerfil, Long idUsuario, String nome, Genero genero, String identidadeGenero, boolean mostrarIdentidadeGenero, String bio, Localizacao localizacao, Integer alturaCm, String signo, String escolaridade, String estadoProfissional, String orientacaoSexual, boolean mostrarOrientacao, Long idHobbies, String tipoRelacionamento) {
         this.idPerfil = idPerfil;
         this.idUsuario = idUsuario;
         this.nome = nome;
@@ -61,7 +60,6 @@ public class Perfil {
         this.mostrarIdentidadeGenero = mostrarIdentidadeGenero;
         this.bio = bio;
         this.localizacao = localizacao;
-        this.fotos = fotos;
         this.alturaCm = alturaCm;
         this.signo = signo;
         this.escolaridade = escolaridade;
@@ -73,7 +71,7 @@ public class Perfil {
         this.criadoEm = LocalDateTime.now();
     }
 
-    public Perfil(Long idUsuario, String nome, Genero genero, String identidadeGenero,String bio, Localizacao localizacao, String  fotos, Integer alturaCm, String signo, String escolaridade, String estadoProfissional, String orientacaoSexual, Long idHobbies, String tipoRelacionamento) {
+    public Perfil(Long idUsuario, String nome, Genero genero, String identidadeGenero,String bio, Localizacao localizacao, Integer alturaCm, String signo, String escolaridade, String estadoProfissional, String orientacaoSexual, Long idHobbies, String tipoRelacionamento) {
         this.idUsuario = idUsuario;
         this.nome = nome;
         this.genero = genero;
@@ -81,7 +79,6 @@ public class Perfil {
         this.mostrarIdentidadeGenero = false;
         this.bio = bio;
         this.localizacao = localizacao;
-        this.fotos = fotos;
         this.alturaCm = alturaCm;
         this.signo = signo;
         this.escolaridade = escolaridade;
@@ -166,14 +163,6 @@ public class Perfil {
         this.localizacao = localizacao;
     }
 
-    public String getFotos() {
-        return fotos;
-    }
-
-    public void setFotos(String  fotos) {
-        this.fotos = fotos;
-    }
-
     public Integer getAlturaCm() {
         return alturaCm;
     }
@@ -226,7 +215,7 @@ public class Perfil {
         return idHobbies;
     }
 
-    public void setHobbies(Long idHobbies) {
+    public void setIdHobbies(Long idHobbies) {
         this.idHobbies = idHobbies;
     }
 

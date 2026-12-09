@@ -2,10 +2,12 @@ package com.destiny.service;
 
 import com.destiny.entity.Match;
 import com.destiny.entity.Mensagem;
+import com.destiny.entity.Perfil;
 import com.destiny.repository.MatchRepository;
 import com.destiny.repository.MensagemRepository;
 import com.destiny.repository.UsuarioRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -27,6 +29,7 @@ public class MensagemService {
         return mensagemRepository.findAll();
     }
 
+    @Transactional
     public Mensagem cadastrarMensagem (Mensagem mensagem){
         if (mensagem.getIdMatch() == null || mensagem.getIdRemetente() == null) {
             throw new RuntimeException("Informe idMatch e idRemetente");
@@ -50,7 +53,21 @@ public class MensagemService {
         return mensagemRepository.save(mensagem);
     }
 
+    @Transactional
+    public Mensagem visualizarMensagem (Long idMensagem){
+        Mensagem mensagemExistente = mensagemRepository.findById(idMensagem)
+                . orElseThrow(() -> new RuntimeException("Mensagem não encontrada"));
+
+        if (mensagemExistente.getVisualizadaEm() == null){
+            mensagemExistente.setVisualizadaEm(LocalDateTime.now());
+        }
+        return mensagemRepository.save(mensagemExistente);
+    }
+
+    @Transactional
     public void deletarMensagem (Long idMensagem){
-        mensagemRepository.deleteById(idMensagem);
+        Mensagem mensagemlExistente = mensagemRepository.findById(idMensagem)
+                .orElseThrow(() -> new RuntimeException("Mensagem não encontrada"));
+        mensagemRepository.delete(mensagemlExistente);
     }
 }

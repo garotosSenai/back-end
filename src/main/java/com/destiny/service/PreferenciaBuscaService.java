@@ -35,7 +35,9 @@ public class PreferenciaBuscaService {
 
     @Transactional
     public void deletar (Long idPreferencia){
-        preferenciaBuscaRepository.deleteById(idPreferencia);
+        PreferenciaBusca preferenciaExistente = preferenciaBuscaRepository.findById(idPreferencia)
+                        .orElseThrow(() -> new RuntimeException("Preferência não encontrada"));
+        preferenciaBuscaRepository.delete(preferenciaExistente);
     }
 
     @Transactional
