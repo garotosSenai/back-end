@@ -1,4 +1,4 @@
-package com.destiny.destiny.entity;
+package com.destiny.destiny.Config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
