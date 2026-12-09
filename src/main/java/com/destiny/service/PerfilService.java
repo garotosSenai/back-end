@@ -52,7 +52,6 @@ public class PerfilService {
         p.setMostrarIdentidadeGenero(perfil.isMostrarIdentidadeGenero());
         p.setBio(perfil.getBio());
         p.setLocalizacao(perfil.getLocalizacao());
-        p.setFotos(perfil.getFotos());
         p.setAlturaCm(perfil.getAlturaCm());
         p.setSigno(perfil.getSigno());
         p.setEscolaridade(perfil.getEscolaridade());
