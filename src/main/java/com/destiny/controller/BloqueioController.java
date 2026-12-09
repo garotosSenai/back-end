@@ -28,7 +28,7 @@ public class BloqueioController {
     }
 
     @DeleteMapping ("/{idBloqueio}")
-    public void deletar (@PathVariable Long idBloqueio){
+    public void deletar (@PathVariable ("idBloqueio")Long idBloqueio){
         bloqueioService.deletarBloqueio(idBloqueio);
     }
 
