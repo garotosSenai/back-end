@@ -59,8 +59,7 @@ flowchart LR
 back-end/
 ├── pom.xml
 ├── mvnw / mvnw.cmd
-├── docs/
-│   └── prints/                  # prints dos testes
+├── Prints/                      # prints dos testes
 └── src/main/java/com/destiny/destiny/
     ├── DestinyApplication.java
     ├── Config/                  # ConfigSenha (BCrypt)
@@ -71,7 +70,7 @@ back-end/
     └── service/                 # regras de negócio
 ```
 
-![Estrutura do projeto no IntelliJ](docs/prints/02-estrutura-projeto.png)
+![Estrutura do projeto no IntelliJ](Prints/02-estrutura-projeto.png)
 
 *Estrutura do projeto: um controller, um service e um repository para cada entidade.*
 
@@ -137,7 +136,6 @@ classDiagram
         +Long idFoto
         +Long idPerfil
         +String url
-        +int ordem
         +LocalDateTime criadoEm
     }
 
@@ -220,8 +218,6 @@ classDiagram
         EM_ANALISE
         PROCEDENTE
         IMPROCEDENTE
-        RESOLVIDA
-        CANCELADA
     }
 
     Perfil ..> Usuario : idUsuario
@@ -243,16 +239,18 @@ classDiagram
     Denuncia ..> StatusDenuncia
 ```
 
+> **Observação:** `Hobby` ainda não está ligado a `Perfil`. O vínculo (entidade `PerfilHobby`) está nas melhorias previstas.
+
 ### Fluxo de uso da API
 
-Cada etapa depende da anterior, porque as tabelas se ligam por id:
+Cada etapa depende da anterior, porque as tabelas se ligam por id. O match é criado manualmente com `POST /matches`:
 
 ```mermaid
 flowchart LR
     U[Usuário] --> P[Perfil]
     P --> PB[Preferências de busca]
     PB --> I[Interação: like / dislike]
-    I --> M[Match]
+    I -->|POST /matches| M[Match]
     M --> MS[Mensagens]
     U -.-> B[Bloqueio]
     U -.-> D[Denúncia]
@@ -288,7 +286,7 @@ mvnw.cmd spring-boot:run      # Windows
 
 A API sobe em `http://localhost:8080`. Com `ddl-auto=update`, o Hibernate cria e atualiza as tabelas automaticamente:
 
-![Hibernate criando as tabelas ao iniciar](docs/prints/01-hibernate-tabelas.png)
+![Hibernate criando as tabelas ao iniciar](Prints/01-hibernate-tabelas.png)
 
 *Ao iniciar, o Hibernate aplica os `alter table` e o Tomcat sobe na porta 8080.*
 
@@ -298,20 +296,20 @@ Envie `Content-Type: application/json` nas requisições com corpo. Datas no for
 
 | Recurso | Rota base | Métodos |
 |---|---|---|
-| Usuários | `/api/usuarios` | `GET`, `POST`, `PUT /{id}`, `DELETE /{id}` |
-| Perfis | `/api/perfis` | `GET`, `GET /{id}`, `POST`, `PUT /{id}`, `DELETE /{id}` |
-| Preferências de busca | `/api/preferencias` | `GET`, `POST`, `PUT /{id}`, `DELETE /{id}` |
-| Hobbies | `/api/hobbies` | `GET`, `POST`, `PUT /{id}`, `DELETE /{id}` |
-| Fotos | `/api/fotos` | `GET`, `POST`, `PUT /{id}`, `DELETE /{id}` |
-| Interações | `/api/interacoes` | `GET`, `POST` |
-| Matches | `/api/matches` | `GET`, `POST`, `PUT /{id}` |
-| Mensagens | `/api/mensagens` | `GET`, `POST`, `PUT /{id}/visualizar`, `DELETE /{id}` |
-| Bloqueios | `/api/bloqueios` | `GET`, `POST`, `DELETE /{id}` |
-| Denúncias | `/api/denuncias` | `GET`, `POST`, `PUT /{id}`, `DELETE /{id}` |
+| Usuários | `/usuario` | `GET`, `POST`, `PUT /{id}`, `DELETE /{id}` |
+| Perfis | `/perfis` | `GET`, `GET /{id}`, `POST`, `PUT /{id}`, `DELETE /{id}` |
+| Preferências de busca | `/preferencias` | `GET`, `POST`, `PUT /{id}`, `DELETE /{id}` |
+| Hobbies | `/hobbies` | `GET`, `POST`, `PUT /{id}`, `DELETE /{id}` |
+| Fotos | `/fotos` | `GET`, `POST`, `PUT /{id}`, `DELETE /{id}` |
+| Interações | `/interacoes` | `GET`, `POST` |
+| Matches | `/matches` | `GET`, `POST` |
+| Mensagens | `/mensagens` | `GET`, `POST`, `PUT /{id}/visualizar`, `DELETE /{id}` |
+| Bloqueios | `/bloqueios` | `GET`, `POST`, `DELETE /{id}` |
+| Denúncias | `/denuncias` | `GET`, `POST`, `PUT /{id}`, `DELETE /{id}` |
 
 ### Exemplos de corpo
 
-**Usuário** — `POST /api/usuarios`
+**Usuário** — `POST /usuario`
 
 ```json
 {
@@ -321,7 +319,7 @@ Envie `Content-Type: application/json` nas requisições com corpo. Datas no for
 }
 ```
 
-**Perfil** — `POST /api/perfis`
+**Perfil** — `POST /perfis`
 
 ```json
 {
@@ -335,25 +333,25 @@ Envie `Content-Type: application/json` nas requisições com corpo. Datas no for
 }
 ```
 
-**Interação** — `POST /api/interacoes`
+**Interação** — `POST /interacoes`
 
 ```json
 { "idOrigem": 1, "idDestino": 2, "tipo": "LIKE" }
 ```
 
-**Match** — `POST /api/matches`
+**Match** — `POST /matches`
 
 ```json
 { "idUsuario1": 1, "idUsuario2": 2 }
 ```
 
-**Mensagem** — `POST /api/mensagens` (e `PUT /api/mensagens/1/visualizar`, sem corpo, para marcar como lida)
+**Mensagem** — `POST /mensagens` (e `PUT /mensagens/1/visualizar`, sem corpo, para marcar como lida)
 
 ```json
 { "idMatch": 1, "idRemetente": 1, "conteudo": "Olá, tudo bem?" }
 ```
 
-**Denúncia** — `POST /api/denuncias`
+**Denúncia** — `POST /denuncias`
 
 ```json
 { "idDenunciante": 1, "idDenunciado": 2, "motivo": "SPAM", "descricao": "Comportamento inadequado no chat" }
@@ -366,7 +364,7 @@ Envie `Content-Type: application/json` nas requisições com corpo. Datas no for
 | `genero` | `HOMEM`, `MULHER`, `NAO_BINARIO` |
 | `tipo` (interação) | `LIKE`, `DISLIKE`, `SUPERLIKE` |
 | `motivo` (denúncia) | `PERFIL_FALSO`, `ASSEDIO`, `CONTEUDO_IMPROPRIO`, `SPAM`, `MENOR_DE_IDADE`, `OUTRO` |
-| `status` (denúncia) | `PENDENTE`, `EM_ANALISE`, `PROCEDENTE`, `IMPROCEDENTE`, `RESOLVIDA`, `CANCELADA` |
+| `status` (denúncia) | `PENDENTE`, `EM_ANALISE`, `PROCEDENTE`, `IMPROCEDENTE` |
 
 ### Códigos de resposta
 
@@ -376,16 +374,19 @@ Envie `Content-Type: application/json` nas requisições com corpo. Datas no for
 | `400` | Dado inválido (`@Valid`) |
 | `404` | Rota inexistente |
 | `405` | Verbo HTTP não existe naquela rota |
-| `500` | Erro não tratado (ex.: regra de negócio violada ou duplicidade) |
+| `500` | Erro não tratado |
+
+> **Limitação atual:** ainda não há um tratador global de erros (`@RestControllerAdvice`). Por isso, regras de negócio violadas (como duplicidade) retornam `500` com o corpo padrão do Spring. O tratador está nas [melhorias previstas](#melhorias-previstas).
 
 ## Regras de negócio
 
 | Módulo | Regra |
 |---|---|
-| Usuário | E-mail válido, senha com no mínimo 6 caracteres e data de nascimento no passado (`@Valid`). |
+| Usuário | E-mail válido, senha com no mínimo **8 caracteres** e data de nascimento no passado (`@Valid`). |
 | Usuário | A senha é gravada com **BCrypt** e não é devolvida nas respostas. |
-| Match | O mesmo par de usuários não pode ter dois matches, mesmo informado em ordem invertida. |
+| Match | O service verifica antes de salvar e recusa o par repetido ("Match já existe"), mesmo informado em ordem invertida. O banco também barra a duplicidade (constraint). |
 | Match | O menor id é sempre gravado em `idUsuario1`. |
+| Match | É criado manualmente com `POST /matches`. A criação automática no like mútuo é uma melhoria prevista. |
 | Interação | Não é permitido repetir a mesma interação (origem → destino). |
 | Interação | A direção inversa é permitida: `(1 → 2)` e `(2 → 1)` coexistem. |
 | Mensagem | O remetente precisa fazer parte do match. |
@@ -413,94 +414,100 @@ Testes manuais feitos no Postman, conferindo o resultado no MySQL Workbench.
 
 O cadastro retorna `200`:
 
-![Cadastro de usuário](docs/prints/03-cadastro-usuario.png)
+![Cadastro de usuário](Prints/03-cadastro-usuario.png)
 
 No banco, a senha é gravada como hash BCrypt (`$2a$`), nunca em texto puro:
 
-![Senhas em hash BCrypt no MySQL](docs/prints/04-senha-bcrypt-mysql.png)
+![Senhas em hash BCrypt no MySQL](Prints/04-senha-bcrypt-myslq.png)
 
 ### 2. Validação recusando dado inválido
 
 E-mail sem `@` e senha curta são recusados com `400 Bad Request`, o que mostra o `@Valid` funcionando:
 
-![Validação de usuário inválido](docs/prints/05-validacao-usuario-invalido.png)
+![Validação de usuário inválido](Prints/05-validacao-usuario-invalido.png)
 
 ### 3. Match duplicado recusado
 
-O primeiro `POST /api/matches` cria o match, e o `criado_em` é preenchido pelo service:
+O primeiro `POST /matches` cria o match, e o `criado_em` é preenchido pelo service:
 
-![Match criado](docs/prints/06-match-criado.png)
+![Match criado](Prints/06-match-criado.png)
 
-Repetir o mesmo par em **ordem invertida** (`idUsuario2: 2`, `idUsuario1: 1`) é recusado:
+Repetir o mesmo par em **ordem invertida** (`idUsuario2: 2`, `idUsuario1: 1`) é recusado. Este print é de uma tentativa anterior à verificação no service: quem recusou foi a **constraint do banco**, o que mostra que a duplicidade é barrada em duas camadas (hoje o service verifica antes e responde "Match já existe"):
 
-![Match duplicado recusado](docs/prints/07-match-duplicado-recusado.png)
+![Match duplicado recusado](Prints/7-match-duplicado-recusado.png)
 
-O console mostra a causa: o par é normalizado (menor id primeiro) e colide com o registro existente (`Duplicate entry`):
+O console mostra a causa nessa tentativa: o par é normalizado (menor id primeiro) e colide com o registro existente (`Duplicate entry`):
 
-![Console com Duplicate entry](docs/prints/08-match-duplicado-console.png)
+![Console com Duplicate entry](Prints/8-match-duplicado-console.png)
 
 No banco, existe uma única linha para o par:
 
-![Tabela matches com uma linha](docs/prints/09-matches-tabela.png)
+![Tabela matches com uma linha](Prints/9-matches-tabela.png)
 
 ### 4. Interação duplicada recusada e direção inversa aceita
 
 `1 → 2` com `LIKE` é aceito:
 
-![Interação 1 para 2](docs/prints/10-interacao-like-1-para-2.png)
+![Interação 1 para 2](Prints/10-interacao-like-1para-2.png)
 
 Repetir a mesma interação é recusado:
 
-![Interação duplicada recusada](docs/prints/11-interacao-duplicada-recusada.png)
+![Interação duplicada recusada](Prints/11-interacao-duplicada-recusada.png)
 
 A direção inversa (`2 → 1`) é aceita:
 
-![Interação 2 para 1](docs/prints/12-interacao-like-2-para-1.png)
+![Interação 2 para 1](Prints/12-interacao-like-2-para-1.png)
 
 No banco, `(1 → 2)` e `(2 → 1)` coexistem:
 
-![Tabela interacao](docs/prints/13-interacoes-tabela.png)
+![Tabela interacao](Prints/13-interacoes-tabela.png)
 
-Mesmo com likes dos dois lados, continua existindo um único match:
+Com likes dos dois lados, continua existindo um único match. O match deste teste foi criado manualmente com `POST /matches`, porque a criação automática no like mútuo ainda não foi implementada:
 
-![Matches após like mútuo](docs/prints/14-matches-apos-like-mutuo.png)
+![Matches após like mútuo](Prints/14-matches-apos-like-mutuo.png)
 
 ### 5. Mensagens
 
 Mensagem enviada por um participante do match nasce **não visualizada** (`visualizadaEm: null`):
 
-![Mensagem válida](docs/prints/15-mensagem-valida.png)
+![Mensagem válida](Prints/15-mensagem-valida.png)
 
-`PUT /api/mensagens/1/visualizar` grava `visualizadaEm`:
+`PUT /mensagens/1/visualizar` grava `visualizadaEm`:
 
-![Mensagem visualizada](docs/prints/16-mensagem-visualizada.png)
+![Mensagem visualizada](Prints/16-mensagem-visualizada.png)
 
 <!--
-PRINTS PENDENTES: apague os comentários e coloque a imagem em docs/prints quando tiver.
+PRINTS PENDENTES: apague os comentários e coloque a imagem na pasta Prints quando tiver.
+
+### Match duplicado com a mensagem atual
+
+POST /matches repetido, mostrando a mensagem "Match já existe".
+
+![Match já existe](Prints/17-match-ja-existe.png)
 
 ### Remetente fora do match recusado
 
-POST /api/mensagens com um idRemetente que não participa do match deve ser recusado.
+POST /mensagens com um idRemetente que não participa do match deve ser recusado.
 
-![Remetente fora do match](docs/prints/17-mensagem-remetente-fora.png)
+![Remetente fora do match](Prints/18-mensagem-remetente-fora.png)
 
 ### Visualização grava a data só na primeira vez
 
-Duas chamadas de PUT /api/mensagens/{id}/visualizar e um SELECT visualizada_em FROM mensagem mostrando que a data não mudou.
+Duas chamadas de PUT /mensagens/{id}/visualizar e um SELECT visualizada_em FROM mensagem mostrando que a data não mudou.
 
-![Visualização só na primeira vez](docs/prints/18-visualizacao-primeira-vez.png)
+![Visualização só na primeira vez](Prints/19-visualizacao-primeira-vez.png)
 
 ### Denúncia em análise protegida
 
 Uma denúncia em EM_ANALISE recusando PUT e DELETE.
 
-![Denúncia em análise](docs/prints/19-denuncia-em-analise.png)
+![Denúncia em análise](Prints/20-denuncia-em-analise.png)
 
 ### Exclusão de registro inexistente
 
 DELETE com id que não existe, devolvendo erro.
 
-![Delete inexistente](docs/prints/20-delete-inexistente.png)
+![Delete inexistente](Prints/21-delete-inexistente.png)
 -->
 
 ### Resumo
@@ -515,8 +522,9 @@ DELETE com id que não existe, devolvendo erro.
 
 ## Melhorias previstas
 
-- Tratamento centralizado de erros (`@RestControllerAdvice`), devolvendo `400`, `404` ou `409` com mensagem clara, em vez de `500` nos casos de duplicidade e regra de negócio.
-- Vincular hobbies a perfis (entidade de ligação `PerfilHobby`, com `idPerfil` e `idHobby`).
+- **Tratamento centralizado de erros** (`@RestControllerAdvice`), devolvendo `400`, `404` ou `409` com mensagem clara, em vez de `500` nos casos de duplicidade e regra de negócio.
+- **Criar o match automaticamente** quando houver like mútuo, no registro da interação.
+- **Vincular hobbies a perfis** (entidade de ligação `PerfilHobby`, com `idPerfil` e `idHobby`).
 - Autenticação com Spring Security e JWT, o que também resolve a privacidade do perfil.
 - Trocar `findAll()` + `stream()` por consultas no repository e adicionar paginação.
 - Testes automatizados e CORS para um front-end no navegador.
@@ -524,4 +532,4 @@ DELETE com id que não existe, devolvendo erro.
 ## Equipe
 
 - Nohana Assis
-- _(adicione aqui os demais integrantes)_
+- _(adicione aqui os demais integrantes)
