@@ -26,7 +26,7 @@ API REST de um aplicativo de relacionamento (estilo *match*). Pessoas criam cont
 Cada integrante descreve, no próprio arquivo, as partes do código que desenvolveu, com os testes e prints correspondentes:
 
 - [Isabella Chaves](docs/isabella.md): usuário, perfil, preferências, interação, match, mensagem, bloqueio, denúncia, foto e hobby.
-- [Nohana Assis](docs/nohana.md): _(descreva aqui as partes que a Nohana desenvolveu)_.
+- [Nohana Assis](docs/nohana.md): usuário, perfil, preferências, interação, match, mensagem, bloqueio, denúncia, foto e hobby.
 
 ## Tecnologias
 
