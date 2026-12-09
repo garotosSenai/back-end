@@ -38,7 +38,9 @@ public class BloqueioService{
             return bloqueioRepository.save(bloqueio);
         }
 
-        public void deletarBloqueio (Long idBloqueio){
-            bloqueioRepository.deleteById(idBloqueio);
+        public void deletarBloqueio (Long idBloqueio) {
+            Bloqueio bloqueioExistente = bloqueioRepository.findById(idBloqueio)
+                    .orElseThrow(() -> new RuntimeException("Bloqueio não encontrado"));
+            bloqueioRepository.delete(bloqueioExistente);
         }
     }

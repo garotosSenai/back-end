@@ -48,7 +48,9 @@ public class MatchService {
         return matchRepository.save(match);
     }
 
-    public void deletarMatch (Long idMatch){
-        matchRepository.deleteById(idMatch);
+    public void deletarMatch (Long idMatch) {
+        Match matchlExistente = matchRepository.findById(idMatch)
+                .orElseThrow(() -> new RuntimeException("Match não encontrado"));
+        matchRepository.delete(matchlExistente);
     }
 }

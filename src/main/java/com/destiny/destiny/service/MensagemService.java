@@ -28,23 +28,28 @@ public class MensagemService {
         return mensagemRepository.findAll();
     }
 
-    public Mensagem cadastrarMensagem (Mensagem mensagem){
+    @Transactional
+    public Mensagem cadastrarMensagem(Mensagem mensagem) {
         if (mensagem.getIdMatch() == null || mensagem.getIdRemetente() == null) {
             throw new RuntimeException("Informe idMatch e idRemetente");
         }
         if (mensagem.getConteudo() == null || mensagem.getConteudo().isBlank()) {
             throw new RuntimeException("A mensagem não pode estar vazia");
         }
-        if (!usuarioRepository.existsById(mensagem.getIdRemetente())){
+        if (!usuarioRepository.existsById(mensagem.getIdRemetente())) {
             throw new RuntimeException("O remetente não encontrado");
         }
+
         Match match = matchRepository.findById(mensagem.getIdMatch())
                 .orElseThrow(() -> new RuntimeException("Match não encontrado"));
-        boolean remetenteMatch = (mensagem.getIdRemetente().equals(match.getIdUsuario1())
-                || mensagem.getIdRemetente().equals(match.getIdUsuario2()));
-        if (!remetenteMatch) {
-            throw new RuntimeException("O remetente não faz parte do match");
+
+        boolean fazParteDoMatch = mensagem.getIdRemetente().equals(match.getIdUsuario1())
+                || mensagem.getIdRemetente().equals(match.getIdUsuario2());
+
+        if (!fazParteDoMatch) {
+            throw new RuntimeException("Remetente não faz parte do match");
         }
+
         mensagem.setIdMensagem(null);
         mensagem.setEnviadaEm(LocalDateTime.now());
         mensagem.setVisualizadaEm(null);
@@ -64,7 +69,10 @@ public class MensagemService {
         return mensagemRepository.save(mensagem);
     }
 
-    public void deletarMensagem( Long idMensagem) {
-        mensagemRepository.deleteById(idMensagem);
+    @Transactional
+    public void deletarMensagem (Long idMensagem) {
+        Mensagem mensagemlExistente = mensagemRepository.findById(idMensagem)
+                .orElseThrow(() -> new RuntimeException("Mensagem não encontrada"));
+        mensagemRepository.delete(mensagemlExistente);
     }
 }

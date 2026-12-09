@@ -1,13 +1,13 @@
 package com.destiny.destiny.service;
 
 import com.destiny.destiny.entity.Perfil;
-import com.destiny.destiny.entity.TratadorErros;
 import com.destiny.destiny.repository.PerfilRepository;
 import com.destiny.destiny.repository.UsuarioRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.PathVariable;
 
+
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -22,37 +22,30 @@ public class PerfilService {
     }
 
 
-    public List<Perfil> buscarPerfil(Long idVisualizador) {
-        return perfilRepository.findAll().stream()
-                .map(p -> aplicarPrivacidade(p, idVisualizador))
-                .toList();
-    }
-
-
-    public Perfil buscarPerfilPorId(Long idPerfil, Long idVisualizador) {
-        Perfil p = perfilRepository.findById(idPerfil)
-                .orElseThrow(() -> new TratadorErros.RecursoNaoEncontradoException("Perfil não encontrado"));
-        return aplicarPrivacidade(p, idVisualizador);
+    public List<Perfil> buscarPerfil (){
+        return perfilRepository.findAll();
     }
 
     public Perfil cadastrarPerfil(Long idUsuario, Perfil perfil) {
         if (!usuarioRepository.existsById(idUsuario)) {
-            throw new TratadorErros.RecursoNaoEncontradoException("Usuário não existe");
-        }
-        boolean jaTemPerfil = perfilRepository.findAll().stream()
-                .anyMatch(x -> idUsuario.equals(x.getIdUsuario()));
-        if (jaTemPerfil) {
-            throw new TratadorErros.RegraDeNegocioException("Esse usuário já possui um perfil");
+            throw new RuntimeException("Usuário não existe");
         }
         perfil.setIdPerfil(null);
         perfil.setIdUsuario(idUsuario);
+        perfil.setCriadoEm(LocalDateTime.now());
         return perfilRepository.save(perfil);
+    }
+
+    public void deletarPerfil (Long idPerfil){
+        Perfil perfilExistente = perfilRepository.findById(idPerfil)
+                .orElseThrow(() -> new RuntimeException("Perfil não encontrado"));
+        perfilRepository.delete(perfilExistente);
     }
 
     @Transactional
     public Perfil alterarPerfil(Long idPerfil, Perfil perfil) {
         Perfil p = perfilRepository.findById(idPerfil)
-                .orElseThrow(() -> new TratadorErros.RecursoNaoEncontradoException("Perfil não encontrado"));
+                .orElseThrow(() -> new RuntimeException("Perfil não encontrado"));
 
         p.setNome(perfil.getNome());
         p.setGenero(perfil.getGenero());
@@ -69,41 +62,5 @@ public class PerfilService {
         p.setMostrarOrientacao(perfil.isMostrarOrientacao());
         p.setTipoRelacionamento(perfil.getTipoRelacionamento());
         return perfilRepository.save(p);
-    }
-
-    public void deletarPerfil(Long idPerfil) {
-        if (!perfilRepository.existsById(idPerfil)) {
-            throw new TratadorErros.RecursoNaoEncontradoException("Perfil não encontrado");
-        }
-        perfilRepository.deleteById(idPerfil);
-    }
-
-    // NOVO: devolve uma CÓPIA, o perfil do banco não é alterado
-    private Perfil aplicarPrivacidade(Perfil p, Long idVisualizador) {
-        // o dono do perfil vê tudo
-        if (idVisualizador != null && idVisualizador.equals(p.getIdUsuario())) {
-            return p;
-        }
-
-        Perfil c = new Perfil();
-        c.setIdPerfil(p.getIdPerfil());
-        c.setIdUsuario(p.getIdUsuario());
-        c.setNome(p.getNome());
-        c.setGenero(p.getGenero());
-        c.setBio(p.getBio());
-        c.setLocalizacao(p.getLocalizacao());
-        c.setFotos(p.getFotos());
-        c.setAlturaCm(p.getAlturaCm());
-        c.setSigno(p.getSigno());
-        c.setEscolaridade(p.getEscolaridade());
-        c.setEstadoProfissional(p.getEstadoProfissional());
-        c.setTipoRelacionamento(p.getTipoRelacionamento());
-
-        // só mostra se o dono deixou liberado
-        c.setMostrarIdentidadeGenero(p.isMostrarIdentidadeGenero());
-        c.setIdentidadeGenero(p.isMostrarIdentidadeGenero() ? p.getIdentidadeGenero() : null);
-        c.setMostrarOrientacao(p.isMostrarOrientacao());
-        c.setOrientacaoSexual(p.isMostrarOrientacao() ? p.getOrientacaoSexual() : null);
-        return c;
     }
 }
