@@ -1,0 +1,94 @@
+package com.destiny.destiny.entity;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+
+import java.time.LocalDateTime;
+
+@Entity
+public class Mensagem {
+
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long idMensagem;
+    @NotNull
+    private Long idMatch;
+    @NotNull
+    private Long idRemetente;
+    @NotBlank @Size (max = 1000)
+    @Column(length = 1000)
+    private String conteudo;
+    private LocalDateTime enviadaEm;
+    private LocalDateTime visualizadaEm;
+
+    public Mensagem (){}
+
+    public Mensagem(Long idMensagem, Long idMatch, Long idRemetente, String conteudo) {
+        this.idMensagem = idMensagem;
+        this.idMatch = idMatch;
+        this.idRemetente = idRemetente;
+        this.conteudo = conteudo;
+        this.enviadaEm = LocalDateTime.now();
+        this.visualizadaEm = LocalDateTime.now();
+    }
+
+    public Mensagem(Long idMatch, Long idRemetente, String conteudo) {
+        this.idMatch = idMatch;
+        this.idRemetente = idRemetente;
+        this.conteudo = conteudo;
+        this.enviadaEm = LocalDateTime.now();
+        this.visualizadaEm = LocalDateTime.now();
+    }
+
+    public Mensagem(Mensagem mensagem) {
+    }
+
+    public Long getIdMensagem() {
+        return idMensagem;
+    }
+
+    public void setIdMensagem(Long idMensagem) {
+        this.idMensagem = idMensagem;
+    }
+
+    public Long getIdMatch() {
+        return idMatch;
+    }
+
+    public void setIdMatch(Long idMatch) {
+        this.idMatch = idMatch;
+    }
+
+    public Long getIdRemetente() {
+        return idRemetente;
+    }
+
+    public void setIdRemetente(Long idRemetente) {
+        this.idRemetente = idRemetente;
+    }
+
+    public String getConteudo() {
+        return conteudo;
+    }
+
+    public void setConteudo(String conteudo) {
+        this.conteudo = conteudo;
+    }
+
+    public LocalDateTime getEnviadaEm() {
+        return enviadaEm;
+    }
+
+    public void setEnviadaEm(LocalDateTime enviadaEm) {
+        this.enviadaEm = enviadaEm;
+    }
+
+    public LocalDateTime getVisualizadaEm() {
+        return visualizadaEm;
+    }
+
+    public void setVisualizadaEm(LocalDateTime visualizadaEm) {
+        this.visualizadaEm = visualizadaEm;
+    }
+}
