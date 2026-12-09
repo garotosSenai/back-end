@@ -1,6 +1,8 @@
 package com.destiny.destiny.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 import java.util.Objects;
 
@@ -9,7 +11,10 @@ public class Hobby {
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idHobby;
+    @NotBlank @Size(max = 150)
     private String nome;
+    @NotBlank @Size(max = 100)
+    @Size (max = 500)
     private String categoria;
     private String descricao;
 

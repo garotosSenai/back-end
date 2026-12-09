@@ -5,15 +5,18 @@ import com.destiny.destiny.entity.enums.Genero;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 
+import java.time.LocalDateTime;
 import java.util.*;
 
 @Entity
 public class Perfil {
 
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idPerfil;
     private Long idUsuario;
-    @NotBlank @Size(max = 150)
+    @NotBlank
+    @Size(max = 150)
     @Column(length = 150)
     private String nome;
     @NotNull
@@ -28,8 +31,9 @@ public class Perfil {
     private String bio;
     @Embedded
     private Localizacao localizacao;
-    private String  fotos;
-    @Min(100) @Max(250)
+    private String fotos;
+    @Min(100)
+    @Max(250)
     private Integer alturaCm;
     @Size(max = 100)
     @Column(length = 100)
@@ -37,27 +41,30 @@ public class Perfil {
     @Size(max = 100)
     @Column(length = 100)
     private String escolaridade;
-    @Size (max = 100)
+    @Size(max = 100)
     @Column(length = 100)
     private String estadoProfissional;
-    @Size (max = 100)
+    @Size(max = 100)
     @Column(length = 100)
     private String orientacaoSexual;
     private boolean mostrarOrientacao;
     private Long idHobbies;
-    @Size (max = 100)
+    @Size(max = 100)
     @Column(length = 100)
     private String tipoRelacionamento;
+    private LocalDateTime criadoEm;
 
-    public Perfil (){}
+    public Perfil() {
+    }
 
-    public Perfil(Long idPerfil, Long idUsuario, String nome, Genero genero, String identidadeGenero, String bio, Localizacao localizacao, String fotos, Integer alturaCm, String signo, String escolaridade, String estadoProfissional, String orientacaoSexual, Long idHobbies, String tipoRelacionamento) {
+
+    public Perfil(Long idPerfil, Long idUsuario, String nome, Genero genero, String identidadeGenero, boolean mostrarIdentidadeGenero, String bio, Localizacao localizacao, String fotos, Integer alturaCm, String signo, String escolaridade, String estadoProfissional, String orientacaoSexual, boolean mostrarOrientacao, Long idHobbies, String tipoRelacionamento) {
         this.idPerfil = idPerfil;
         this.idUsuario = idUsuario;
         this.nome = nome;
         this.genero = genero;
         this.identidadeGenero = identidadeGenero;
-        this.mostrarIdentidadeGenero = false;
+        this.mostrarIdentidadeGenero = mostrarIdentidadeGenero;
         this.bio = bio;
         this.localizacao = localizacao;
         this.fotos = fotos;
@@ -66,12 +73,13 @@ public class Perfil {
         this.escolaridade = escolaridade;
         this.estadoProfissional = estadoProfissional;
         this.orientacaoSexual = orientacaoSexual;
-        this.mostrarOrientacao = false;
+        this.mostrarOrientacao = mostrarOrientacao;
         this.idHobbies = idHobbies;
         this.tipoRelacionamento = tipoRelacionamento;
+        this.criadoEm = LocalDateTime.now();
     }
 
-    public Perfil(Long idUsuario, String nome, Genero genero, String identidadeGenero,String bio, Localizacao localizacao, String  fotos, Integer alturaCm, String signo, String escolaridade, String estadoProfissional, String orientacaoSexual, Long idHobbies, String tipoRelacionamento) {
+    public Perfil(Long idUsuario, String nome, Genero genero, String identidadeGenero, String bio, Localizacao localizacao, String fotos, Integer alturaCm, String signo, String escolaridade, String estadoProfissional, String orientacaoSexual, Long idHobbies, String tipoRelacionamento) {
         this.idUsuario = idUsuario;
         this.nome = nome;
         this.genero = genero;
@@ -88,25 +96,7 @@ public class Perfil {
         this.mostrarOrientacao = false;
         this.idHobbies = idHobbies;
         this.tipoRelacionamento = tipoRelacionamento;
-    }
-
-    public Perfil(Perfil p) {
-        this.idUsuario = p.idUsuario;
-        this.nome = p.getNome();
-        this.genero = p.getGenero();
-        this.identidadeGenero = p.getIdentidadeGenero();
-        this.mostrarIdentidadeGenero = false;
-        this.bio = p.getBio();
-        this.localizacao = p.getLocalizacao();
-        this.fotos = p.getFotos();
-        this.alturaCm = p.getAlturaCm();
-        this.signo = p.getSigno();
-        this.escolaridade = p.getEscolaridade();
-        this.estadoProfissional = p.getEstadoProfissional();
-        this.orientacaoSexual = p.getOrientacaoSexual();
-        this.mostrarOrientacao = false;
-        this.idHobbies = p.idHobbies;
-        this.tipoRelacionamento = p.tipoRelacionamento;
+        this.criadoEm = LocalDateTime.now();
     }
 
     public Long getIdPerfil() {
@@ -155,6 +145,14 @@ public class Perfil {
 
     public void setMostrarIdentidadeGenero(boolean mostrarIdentidadeGenero) {
         this.mostrarIdentidadeGenero = mostrarIdentidadeGenero;
+    }
+
+    public void setCriadoEm(LocalDateTime criadoEm) {
+        this.criadoEm = criadoEm;
+    }
+
+    public LocalDateTime getCriadoEm() {
+        return criadoEm;
     }
 
     public String getBio() {
@@ -245,7 +243,4 @@ public class Perfil {
         this.tipoRelacionamento = tipoRelacionamento;
     }
 
-    public void setIdHobbies(Long idHobbies) {
-        this.idHobbies = idHobbies;
-    }
 }

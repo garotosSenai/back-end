@@ -4,7 +4,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 import java.time.LocalDateTime;
 
@@ -13,15 +15,16 @@ public class Foto {
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idFoto;
+    @NotNull
+    private Long idPerfil;
+    @NotBlank @Size(max = 500)
     private String url;
-    private int ordem;
     private LocalDateTime criadoEm;
 
     public Foto (){}
 
-    public Foto(String url, int ordem) {
+    public Foto(String url) {
         this.url = url;
-        this.ordem = ordem;
         this.criadoEm = LocalDateTime.now();
     }
 
@@ -33,20 +36,20 @@ public class Foto {
         this.idFoto = idFoto;
     }
 
+    public Long getIdPerfil() {
+        return idPerfil;
+    }
+
+    public void setIdPerfil(Long idPerfil) {
+        this.idPerfil = idPerfil;
+    }
+
     public String getUrl() {
         return url;
     }
 
     public void setUrl(String url) {
         this.url = url;
-    }
-
-    public int getOrdem() {
-        return ordem;
-    }
-
-    public void setOrdem(int ordem) {
-        this.ordem = ordem;
     }
 
     public LocalDateTime getCriadoEm() {
