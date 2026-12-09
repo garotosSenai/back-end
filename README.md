@@ -532,4 +532,7 @@ DELETE com id que não existe, devolvendo erro.
 ## Equipe
 
 - Nohana Assis
-- _(adicione aqui os demais integrantes)
+- Isabella Chaves
+- Pedro Henrique Soares
+- Laraynny Dalylla
+- Carlos Henrique
