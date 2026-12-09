@@ -14,18 +14,14 @@ public class PerfilController {
 
     private final PerfilService perfilService;
 
+
     public PerfilController(PerfilService perfilService) {
         this.perfilService = perfilService;
     }
 
     @GetMapping
-    public List<Perfil> buscar(@RequestParam(required = false) Long idVisualizador) {
-        return perfilService.buscarPerfil(idVisualizador);
-    }
-
-    @GetMapping("/{id}")
-    public Perfil buscarPorId(@PathVariable Long id, @RequestParam(required = false) Long idVisualizador) {
-        return perfilService.buscarPerfilPorId(id, idVisualizador);
+    public List<Perfil> buscar() {
+        return perfilService.buscarPerfil();
     }
 
     @PostMapping
@@ -33,16 +29,14 @@ public class PerfilController {
         return perfilService.cadastrarPerfil(perfil.getIdUsuario(), perfil);
     }
 
-
-    @PutMapping("/{idPerfil}")
-    public Perfil alterar(@PathVariable("idPerfil") Long idPerfil, @RequestBody Perfil perfil) {
-        return perfilService.alterarPerfil(idPerfil, perfil);
-    }
-
-
     @DeleteMapping("/{idPerfil}")
     public void deletar(@PathVariable("idPerfil") Long idPerfil) {
         perfilService.deletarPerfil(idPerfil);
+    }
+
+    @PutMapping("/{idPerfil}")
+    public Perfil alterar(@Valid @PathVariable("idPerfil") Long idPerfil, @RequestBody Perfil perfil) {
+        return perfilService.alterarPerfil(idPerfil, perfil);
     }
 
 }

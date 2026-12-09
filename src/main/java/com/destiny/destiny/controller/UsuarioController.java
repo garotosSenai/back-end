@@ -11,6 +11,7 @@ import java.util.List;
 @RequestMapping("api/usuarios")
 public class UsuarioController {
 
+
     private final UsuarioService usuarioService;
 
     public UsuarioController(UsuarioService usuarioService) {
@@ -18,24 +19,23 @@ public class UsuarioController {
     }
 
     @GetMapping
-    public List<Usuario> buscarUsuario(){
+    public List<Usuario> buscar (){
         return usuarioService.buscarUsuario();
     }
 
     @PostMapping
-    public void cadastrarUsuario(@RequestBody  @Valid  Usuario usuario){
+    public void cadastrar (@Valid @RequestBody Usuario usuario){
         usuarioService.cadastrarUsuario(usuario);
     }
 
-    @PutMapping("/{id}")
-    public void alterarUsuario(@PathVariable Long id, @RequestBody Usuario usuario){
-        usuarioService.alterarUsuario(id, usuario);
+    @DeleteMapping ("/{idUsuario}")
+    public void deletar (@PathVariable("idUsuario") Long idUsuario){
+        usuarioService.deletarUsuario(idUsuario);
     }
 
-
-    @DeleteMapping ("/{id}")
-    public void deletar (@PathVariable Long id){
-        usuarioService.deletarUsuario(id);
+    @PutMapping ("/{idUsuario}")
+    public void alterar (@Valid @PathVariable("idUsuario") Long id, @RequestBody Usuario u){
+        usuarioService.alterarUsuario(id, u);
     }
 
 }
